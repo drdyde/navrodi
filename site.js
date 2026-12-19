@@ -8,7 +8,7 @@
 
 var ССЫЛКИ = {
   telegram:   "https://t.me/navrodi",
-  youtube:    "https://www.youtube.com/@pAIpecPodcast",   // пусто = кнопки YouTube нет. Канал «пИИп-ец Подкаст»
+  youtube:    "https://www.youtube.com/@PiiPecPodcast",   // пусто = кнопки YouTube нет. Канал «пИИп-ец Подкаст»
   bot:        "https://t.me/navrodi_podcast_bot",
   tiktok:     "",   // появится — вписать ссылку, кнопка добавится сама
   kopilka:    ""    // ссылка на донаты (появится — кнопка оживёт)
