@@ -590,7 +590,7 @@ var ЗНАЧКИ = {
   tg: '<path d="M3 17 L32 4 L26 29 L17 22 L12 28 L11 20 Z" fill="#fff"/><path d="M11 20 L25 10 L17 22" fill="none"/>',
   vk: '<path d="M4 5 L31 6 L30 23 L18 23 L11 30 L11 23 L4 22 Z" fill="#fff"/><path d="M11 11 L24 12 M11 17 L20 17.5" fill="none"/>'
 };
-["kuda", "kuda2"].forEach(function (id) {
+["kuda", "kuda2", "kuda3"].forEach(function (id) {
   ИГРА[ИГРА.площадка].куда.forEach(function (к) {
     var a = document.createElement("a"), s = document.createElement("span");
     a.className = "doska ujti " + к[2]; a.href = к[1]; a.target = "_blank"; a.rel = "noopener";
@@ -614,7 +614,7 @@ function пожаловаться() {
     к.disabled = false; о.textContent = r.status === 429 ? "Книга дымится! Попробуй через часок, текст сохранили" : "Не приняли. Напиши по-человечески, хоть пару слов";
   }).catch(function () { к.disabled = false; о.textContent = "Не улетело. Проверь интернет и нажми ещё раз, текст сохранили"; });
 }
-["k-knige", "k-knige2"].forEach(function (id) { эл(id).addEventListener("click", книга); });
+["k-knige", "k-knige0", "k-knige2"].forEach(function (id) { эл(id).addEventListener("click", книга); });
 эл("kn-tekst").addEventListener("input", function () { эл("kn-otvet").textContent = ""; жалоба(); });
 эл("kn-poslat").addEventListener("click", пожаловаться);
 ["kn-zakryt", "kn-zakryt2"].forEach(function (id) { эл(id).addEventListener("click", function () { эл("kniga").hidden = true; }); });

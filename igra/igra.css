@@ -257,3 +257,10 @@ body:not(.idet) #tablo,body:not(.idet) #doroga{visibility:hidden}
 .ujti{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:#fff;padding:10px 4px 7px;font-size:27px;white-space:nowrap}
 .ujti svg{width:33px;height:32px;display:block}.ujti.yt{background-color:#e8432f;transform:rotate(-2.2deg)}.ujti.tg{background-color:#3aa3dc;transform:rotate(1.4deg) translateY(3px)}.ujti.vk{background-color:#2c5fb3;transform:rotate(-1.2deg)}
 .ujti:active{filter:brightness(1.15)}
+/* первый экран: всё видно сразу, плакат берёт то, что осталось по высоте */
+.plakat{height:clamp(190px,calc(100dvh - 412px),600px)}
+#pusk{margin-top:16px}#kuda3{margin:12px 0 12px;width:min(380px,100%)}#kuda3 .ujti{padding:7px 4px 5px;font-size:25px}#kuda3 svg{width:29px;height:28px}
+.para{display:flex;gap:8px;width:min(380px,100%);flex:none;margin-bottom:10px}.para .app,.para .app.kniga{flex:1;width:auto;min-width:0;margin:0;grid-template-columns:36px 1fr;gap:9px;padding:6px 6px 6px 8px;border-width:3px}
+.para .app img,.para .app.kniga svg{width:36px;height:36px}.para .app b{font-size:25px;white-space:nowrap}.para .app small{font-size:12px;white-space:nowrap}
+@media(max-height:600px){#pusk{font-size:50px;margin-top:8px;padding:8px 44px 5px}#kuda3{margin:7px 0 8px}.para{margin-bottom:5px}.plakat{height:clamp(170px,calc(100dvh - 352px),600px)}}
+@media(max-width:375px){.para .app b{font-size:22px}.para .app small{font-size:11px}.para .app,.para .app.kniga{grid-template-columns:32px 1fr;gap:7px}.para .app img,.para .app.kniga svg{width:32px;height:32px}}
