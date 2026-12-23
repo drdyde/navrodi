@@ -11,8 +11,8 @@ var ИГРА = {
   шагСлога: [640, 470],       // пауза между слогами: спокойно и под конец карьеры (мс)
   думать: [2000, 1250],       // сколько времени решать, когда последний слог уже вылез
   // куда уйти, когда надоело пикать. В версии для ВК чужих площадок нет: там это запрещено правилами
-  сайт: { адрес: "https://navrodi.com/igra/", куда: [["▶ YouTube", "эфИИры и шортсы", "https://www.youtube.com/@PiiPecPodcast", "yt"], ["ВКонтакте", "клипы и приколы", "https://vk.com/piipecpodcast", "vk"]] },
-  вк:   { адрес: "", куда: [["Наше сообщество", "клипы и приколы", "https://vk.com/piipecpodcast", "vk"]] }
+  сайт: { адрес: "https://navrodi.com/igra/", куда: [["YouTube", "https://www.youtube.com/@PiiPecPodcast", "yt"], ["Телеграм", "https://t.me/navrodi", "tg"], ["ВКонтакте", "https://vk.com/piipecpodcast", "vk"]] },
+  вк:   { адрес: "", куда: [["Наше сообщество", "https://vk.com/piipecpodcast", "vk"]] }
 };
 var КТО = {
   "Серёга": { цвет: "#f2b01e", картинка: "serega.jpg", темп: 1,    букв: 20, голос: [118, "sawtooth", 700] },
@@ -581,10 +581,18 @@ document.addEventListener("keydown", function (e) {
 });
 кнопкаЗвука();
 эл("zhizni").innerHTML = [0, 1, 2].map(function () { return робот("#5a9e7f"); }).join("");
+// три кривые дощечки. Значки свои, от руки: экран, самолётик, болталка
+var ЗНАЧКИ = {
+  yt: '<path d="M4 7 Q17 3 30 7 L31 26 Q17 30 4 27 Z" fill="#fff"/><path d="M14 11 L24 17 L14 23 Z" fill="#1a1612"/>',
+  tg: '<path d="M3 17 L32 4 L26 29 L17 22 L12 28 L11 20 Z" fill="#fff"/><path d="M11 20 L25 10 L17 22" fill="none"/>',
+  vk: '<path d="M4 5 L31 6 L30 23 L18 23 L11 30 L11 23 L4 22 Z" fill="#fff"/><path d="M11 11 L24 12 M11 17 L20 17.5" fill="none"/>'
+};
 ["kuda", "kuda2"].forEach(function (id) {
   ИГРА[ИГРА.площадка].куда.forEach(function (к) {
-    var a = document.createElement("a"), b = document.createElement("b"), s = document.createElement("small");
-    a.className = "ujti " + к[3]; a.href = к[2]; a.target = "_blank"; a.rel = "noopener"; b.textContent = к[0]; s.textContent = к[1]; a.appendChild(b); a.appendChild(s); эл(id).appendChild(a);
+    var a = document.createElement("a"), s = document.createElement("span");
+    a.className = "doska ujti " + к[2]; a.href = к[1]; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<svg viewBox="0 0 35 34" aria-hidden="true" stroke="#1a1612" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">' + ЗНАЧКИ[к[2]] + '</svg>';
+    s.textContent = к[0]; a.appendChild(s); эл(id).appendChild(a);
   });
 });
 
