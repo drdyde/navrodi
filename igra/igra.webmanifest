@@ -1,0 +1,12 @@
+{
+  "name": "Запикай базар!",
+  "short_name": "Запикай!",
+  "description": "Аркада на одну кнопку: успей запикать мат и не запикай папу",
+  "lang": "ru", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
+  "background_color": "#1a1612", "theme_color": "#1a1612",
+  "icons": [
+    { "src": "ikonka-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikonka-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikonka-m.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

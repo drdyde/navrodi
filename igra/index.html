@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Запикай базар!</title>
+<meta name="claude:search" content="Запикай базар! Аркада на одну кнопку к юмористическому подкасту: звукорежиссёр слушает троих болтунов и жмёт красную кнопку «ПИП», чтобы запикать мат, но не трогать невинные слова. Народные поговорки, гаражные присказки, байки с неожиданным концом, три робота-жизни, карьера от стажёра до главного пипца, свободный эфир с рекордом. Стикмен в будёновке на красном плакате, тёмный ламповый фон, рваные доски, вертикальный экран телефона. Реакция, bleep button game.">
+<meta name="description" content="Запикай базар! Ты звукорежиссёр в эфире. Успей запикать мат и не запикай папу.">
+<meta property="og:title" content="А ты запикал свой базар?">
+<meta property="og:description" content="Аркада на одну кнопку: успей запикать мат и не запикай папу. Матерись с умом!">
+<meta property="og:image" content="https://navrodi.com/igra/ikonka-512.png">
+<meta property="og:url" content="https://navrodi.com/igra/">
+<meta name="theme-color" content="#1a1612">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Запикай!">
+<link rel="manifest" href="igra.webmanifest">
+<link rel="apple-touch-icon" href="ikonka-192.png">
+<link rel="icon" href="ikonka-192.png" type="image/png">
+<link rel="stylesheet" href="igra.css">
+</head>
+<body>
+<main id="igra">
+
+  <header id="tablo">
+    <div class="ochki"><b id="ochki">0</b><span id="seriya"></span></div>
+    <div id="zhizni" role="img" aria-label="Жизни: 3"></div>
+    <i id="lampa"></i>
+    <button id="zvuk" type="button" aria-label="Звук"></button>
+  </header>
+  <div id="doroga" role="img"></div>
+
+  <section id="efir">
+    <div class="kto">
+      <div id="portret"></div>
+      <div class="ryadom">
+        <span id="imya" class="doska"></span>
+        <div id="otvet" aria-live="polite"><b id="shtamp"></b><span id="replika"></span></div>
+      </div>
+    </div>
+    <div id="puzyr">
+      <p id="nachalo"></p>
+      <p id="goryachee"><span id="zaika"></span><span id="pered"></span><span id="slovo"></span><span id="pip">ПИП!</span><span id="hvost"></span></p>
+    </div>
+    <div id="provod" aria-hidden="true">
+      <div class="kabel"></div>
+      <div id="kapsula"></div>
+      <svg id="mikrofon" viewBox="0 0 60 84"><path d="M30 60V76M14 78H46" stroke="#eadfc8" stroke-width="5" stroke-linecap="round"/><rect x="11" y="4" width="38" height="56" rx="18" fill="#a2957f" stroke="#1a1612" stroke-width="4"/><path d="M13 22H47M13 32H47M13 42H47M23 6V58M37 6V58" stroke="#1a1612" stroke-width="2.5"/><rect x="8" y="28" width="44" height="9" rx="3" fill="#e8892f" stroke="#1a1612" stroke-width="3"/></svg>
+    </div>
+  </section>
+
+  <section id="pult">
+    <p id="podskazka"></p>
+    <button id="knopka" type="button"><span>ПИП</span></button>
+    <p class="probel">На компе можно жать пробел</p>
+  </section>
+
+  <section id="start" class="ekran">
+    <img class="plakat" src="surov.webp" width="802" height="1000" alt="Суровый стикмен в кривой будёновке и наушниках тычет в тебя пальцем">
+    <h1>А ты запикал<br>свой базар?</h1>
+    <button id="pusk" type="button" class="doska knop">▶ Играть</button>
+    <p class="vvod">Матерись с умом!</p>
+    <button id="na-ekran" type="button" class="tekstom" hidden>Чтобы не потерять: игру на экран</button>
+    <p class="tiho">Без регистрации, слежки и куки. Просто игра</p>
+  </section>
+
+  <section id="programma" class="ekran" hidden>
+    <h2 class="doska">Программа передач</h2>
+    <div id="stupen" class="stupen"></div>
+    <button id="k-kostru" type="button"></button>
+    <div id="spisok"></div>
+    <button id="na-ekran2" type="button" class="tekstom" hidden>Чтобы не потерять: игру на экран</button>
+  </section>
+
+  <section id="koster" class="ekran" hidden>
+    <div id="k-ogon"></div>
+    <h2 id="k-zag"></h2>
+    <div id="k-forma">
+      <p id="k-text"></p>
+      <label for="fraza">Как говорят на самом деле</label>
+      <input id="fraza" maxlength="80" autocomplete="off" placeholder="Не учи отца е*ться!">
+      <label for="fraza2">Как выкрутился</label>
+      <input id="fraza2" maxlength="80" autocomplete="off" placeholder="Не учи отца, и баста!">
+      <label for="imya-moe">Кто подкинул (можно пусто)</label>
+      <input id="imya-moe" maxlength="20" autocomplete="off" placeholder="Вася из Одессы">
+      <p id="k-vid"></p>
+      <p id="fraza-err" role="alert"></p>
+      <button id="podbrosit" type="button" class="doska knop" disabled>Подбросить!</button>
+      <p id="k-chern"></p>
+      <p id="k-zavtra" hidden>Ничего в голову не лезет? Приходи завтра, один эфир дадим и так</p>
+    </div>
+    <div id="k-gotovo" hidden>
+      <p id="k-skolko"></p>
+      <button id="k-igrat" type="button" class="doska knop">▶ Играть</button>
+    </div>
+    <button id="k-nazad" type="button" class="tekstom">К программе передач</button>
+  </section>
+
+  <section id="konec" class="ekran" hidden>
+    <img id="rozha" src="ehid.webp" alt="">
+    <p id="kak"></p>
+    <p id="listok"></p>
+    <p id="pohvala"></p>
+    <p class="itog"><b id="plus"></b><span id="povysili"></span></p>
+    <div id="stupen2" class="stupen"></div>
+    <div class="knopki">
+      <button id="dalshe" type="button" class="doska knop">Дальше!</button>
+      <button id="k-programme" type="button" class="doska knop k2">Программа</button>
+    </div>
+    <button id="hvast" type="button" class="tekstom">Похвастаться</button>
+    <a id="ssylka" target="_blank" rel="noopener"></a>
+  </section>
+
+  <section id="domoj" role="dialog" aria-label="Игру на экран" hidden>
+    <div class="list">
+      <h2>Чтобы не потерять</h2>
+      <ol id="d-shagi"></ol>
+      <button id="d-kopia" type="button" class="doska knop k2">Скопировать ссылку</button>
+      <p>Мы за тобой не следим: ни регистрации, ни рекламы, ни куки. Счёт лежит только у тебя в браузере. К нам улетает лишь фраза, которую ты сам подкинул.</p>
+      <button id="d-zakryt" type="button" class="tekstom">Понятно</button>
+    </div>
+  </section>
+
+</main>
+<script src="frazy.js"></script>
+<script src="narod.js"></script>
+<script src="bayki.js"></script>
+<script src="igra.js"></script>
+</body>
+</html>
