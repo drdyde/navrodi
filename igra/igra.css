@@ -234,3 +234,5 @@ body:not(.idet) #tablo,body:not(.idet) #doroga{visibility:hidden}
 #programma .app{width:min(420px,100%);margin:0 0 4px}
 .kostrik[hidden]{display:none}.kostrik{flex:none;padding:7px 12px 6px!important}.kostrik b{display:block;font-weight:700}.kostrik small{display:block;font:500 13px/1.25 "Rubik",sans-serif;color:var(--yellow);margin-top:2px}
 #konec .kostrik{margin-top:10px;flex:none}
+/* соль анекдота */
+#puzyr.sol{background:var(--yellow)}#puzyr.sol::before{border-bottom-color:var(--yellow)}#puzyr.sol #nachalo{font-size:clamp(46px,14vw,64px);line-height:1;animation:shlep .3s ease-out}
