@@ -569,6 +569,9 @@ function хвастаться() {
 эл("pusk").addEventListener("click", function () { if (АНЕКДОТЫ.some(function (а) { return "#" + а.id === location.hash; })) return начать(БАЙКИ.findIndex(function (б) { return б.анекдоты; })); звукВкл(); if (К.всего || К.байки[БАЙКИ[0].id]) программа(); else начать(0); });
 эл("dalshe").addEventListener("click", function () { начать(И.дальше); });
 эл("k-programme").addEventListener("click", программа);
+// стрелка посреди эфира: бросить и уйти в программу. Анекдот потом начнётся с того же
+эл("nazad").addEventListener("click", function () { if (И.режим !== "игра") return; if (И.байка && И.байка.шутка) недослушал = И.байка.шутка.id; this.blur(); программа(); });
+if (ИГРА.площадка === "вк") [].forEach.call(document.querySelectorAll(".na-sajt"), function (a) { a.hidden = true; });
 ["k-kostru", "k-kostru2"].forEach(function (id) { эл(id).addEventListener("click", function () { костёр(); }); });
 эл("k-nazad").addEventListener("click", программа);
 ["fraza", "fraza2"].forEach(function (id) { эл(id).addEventListener("input", function () { эл("fraza-err").textContent = ""; слова(); }); });

@@ -23,11 +23,12 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;
   clip-path:polygon(1% 8%,30% 0,62% 5%,96% 0,99% 20%,97% 45%,100% 70%,97% 100%,60% 95%,25% 100%,2% 96%,0 72%,2% 45%,0 22%)}
 
 /* табло */
-#tablo{display:grid;grid-template-columns:1fr auto 1fr 44px;align-items:center;gap:8px;padding:8px 8px 4px 16px}
+#tablo{display:grid;grid-template-columns:36px max-content 1fr auto 44px;align-items:center;gap:6px;padding:8px 8px 4px 6px}
+#nazad{width:36px;height:44px;display:grid;place-items:center}#nazad svg{width:26px;height:26px}
 .ochki{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 .ochki b,.chasy b{font:400 18px/1 "Pixel",monospace}
 #seriya{font:700 26px/1 "Amatic SC",cursive;color:var(--yellow)}
-#zhizni{display:flex;gap:4px}
+#zhizni{display:flex;gap:4px;justify-self:center}
 #zhizni svg{display:block;width:38px;height:40px}
 #zhizni svg.pal{animation:drozh .5s}
 .chasy{display:flex;align-items:center;justify-content:flex-end;gap:8px}
@@ -258,9 +259,13 @@ body:not(.idet) #tablo,body:not(.idet) #doroga{visibility:hidden}
 .ujti svg{width:33px;height:32px;display:block}.ujti.yt{background-color:#e8432f;transform:rotate(-2.2deg)}.ujti.tg{background-color:#3aa3dc;transform:rotate(1.4deg) translateY(3px)}.ujti.vk{background-color:#2c5fb3;transform:rotate(-1.2deg)}
 .ujti:active{filter:brightness(1.15)}
 /* первый экран: всё видно сразу, плакат берёт то, что осталось по высоте */
-.plakat{height:clamp(190px,calc(100dvh - 412px),600px)}
+.plakat{height:clamp(180px,calc(100dvh - 432px),600px)}
 #pusk{margin-top:16px}#kuda3{margin:12px 0 12px;width:min(380px,100%)}#kuda3 .ujti{padding:7px 4px 5px;font-size:25px}#kuda3 svg{width:29px;height:28px}
 .para{display:flex;gap:8px;width:min(380px,100%);flex:none;margin-bottom:10px}.para .app,.para .app.kniga{flex:1;width:auto;min-width:0;margin:0;grid-template-columns:36px 1fr;gap:9px;padding:6px 6px 6px 8px;border-width:3px}
 .para .app img,.para .app.kniga svg{width:36px;height:36px}.para .app b{font-size:25px;white-space:nowrap}.para .app small{font-size:12px;white-space:nowrap}
-@media(max-height:600px){#pusk{font-size:50px;margin-top:8px;padding:8px 44px 5px}#kuda3{margin:7px 0 8px}.para{margin-bottom:5px}.plakat{height:clamp(170px,calc(100dvh - 352px),600px)}}
+@media(max-height:600px){#pusk{font-size:50px;margin-top:8px;padding:8px 44px 5px}#kuda3{margin:7px 0 8px}.para{margin-bottom:5px}.plakat{height:clamp(150px,calc(100dvh - 370px),600px)}}
 @media(max-width:375px){.para .app b{font-size:22px}.para .app small{font-size:11px}.para .app,.para .app.kniga{grid-template-columns:32px 1fr;gap:7px}.para .app img,.para .app.kniga svg{width:32px;height:32px}}
+/* выход на сайт и подпись */
+.na-sajt{position:absolute;left:8px;top:9px;z-index:3;font-size:23px;padding:7px 15px 5px 13px;text-decoration:none;background-color:var(--orange);transform:rotate(-2.5deg)}.na-sajt[hidden]{display:none}.na-sajt:active{transform:rotate(-2.5deg) translateY(2px)}
+#programma,#konec{padding-top:50px}.kopi{font-size:12px;margin-top:3px}.kopi b{color:var(--yellow);font-weight:700}
+@media(max-height:600px){.na-sajt{font-size:20px;top:6px}#programma,#konec{padding-top:42px}}
