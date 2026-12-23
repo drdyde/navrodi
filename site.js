@@ -17,6 +17,7 @@ var ССЫЛКИ = {
 // Разделы сайта (меню)
 var РАЗДЕЛЫ = [
   { id: "glavnaya",     имя: 'эф<span class="ii">ИИ</span>р', робот: true, путь: "./" },
+  { id: "igra",         имя: "Запикай базар! 🎮", путь: "igra/" },
   { id: "vypuski",      имя: "Нахули… ганили",    путь: "vypuski.html" },
   { id: "blagodarnosti",имя: "Бляя… годарности 🐖", путь: "blagodarnosti.html" },
   { id: "kto",          имя: "Анас…👀",           путь: "kto.html" }
