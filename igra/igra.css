@@ -220,8 +220,15 @@ body:not(.idet) #tablo,body:not(.idet) #doroga{visibility:hidden}
 #domoj p{margin:0;font-size:14px;line-height:1.4}#domoj .tekstom{color:var(--ink)}
 #k-zavtra{font-size:13px;color:var(--muted)}#k-text{margin:0}
 
-/* обстановка: по ней и гадаем */
-#otvet.scena #shtamp{display:none}#otvet.scena #replika{font:700 32px/.95 "Amatic SC",cursive;color:#fff;padding-top:4px;animation:shlep .25s ease-out}
-@media(max-height:700px){#otvet.scena #replika{font-size:28px}}
+/* хвост фразы виден заранее, слово вместо прочерка доползает само */
+#hvost.zhdet{font-size:.64em;opacity:.62}
 @media(max-height:600px){#replika{font-size:13px;line-height:1.05}}
-@media(max-height:600px){#otvet.scena #replika{font-size:28px;line-height:.95}}
+
+/* приложение: видно сразу */
+.app{position:relative;display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;text-align:left;width:min(330px,92%);background:var(--green,#5a9e7f);color:#fff;border:4px solid var(--ink);border-radius:16px 13px 17px 12px;padding:7px 14px 7px 9px;margin-top:10px;box-shadow:0 5px 0 rgba(0,0,0,.35);flex:none;animation:zovet 2.6s infinite}
+.app[hidden]{display:none}.app img{width:46px;height:46px;border-radius:11px;border:3px solid var(--ink);display:block}
+.app b{display:block;font:700 27px/1 "Amatic SC",cursive;letter-spacing:.02em}.app small{display:block;font:500 13px/1.2 "Rubik",sans-serif;opacity:.95}
+.app:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+@keyframes zovet{0%,86%,100%{transform:none}90%{transform:rotate(-1.6deg) scale(1.03)}95%{transform:rotate(1.6deg) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.app{animation:none}}
+#programma .app{width:min(420px,100%);margin:0 0 4px}

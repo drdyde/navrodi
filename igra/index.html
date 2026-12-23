@@ -16,7 +16,7 @@
 <link rel="manifest" href="igra.webmanifest">
 <link rel="apple-touch-icon" href="ikonka-192.png">
 <link rel="icon" href="ikonka-192.png" type="image/png">
-<link rel="stylesheet" href="igra.css">
+<link rel="stylesheet" href="igra.css?v=3">
 </head>
 <body>
 <main id="igra">
@@ -59,7 +59,7 @@
     <h1>А ты запикал<br>свой базар?</h1>
     <button id="pusk" type="button" class="doska knop">▶ Играть</button>
     <p class="vvod">Матерись с умом!</p>
-    <button id="na-ekran" type="button" class="tekstom" hidden>Чтобы не потерять: игру на экран</button>
+    <button id="na-ekran" type="button" class="app" hidden><img src="ikonka-192.png" alt=""><span><b>Скачать приложение</b><small>Играй и без интернета</small></span></button>
     <p class="tiho">Без регистрации, слежки и куки. Просто игра</p>
   </section>
 
@@ -67,8 +67,8 @@
     <h2 class="doska">Программа передач</h2>
     <div id="stupen" class="stupen"></div>
     <button id="k-kostru" type="button"></button>
+    <button id="na-ekran2" type="button" class="app" hidden><img src="ikonka-192.png" alt=""><span><b>Скачать приложение</b><small>Чтобы не потерять игру</small></span></button>
     <div id="spisok"></div>
-    <button id="na-ekran2" type="button" class="tekstom" hidden>Чтобы не потерять: игру на экран</button>
   </section>
 
   <section id="koster" class="ekran" hidden>
@@ -112,7 +112,7 @@
 
   <section id="domoj" role="dialog" aria-label="Игру на экран" hidden>
     <div class="list">
-      <h2>Чтобы не потерять</h2>
+      <h2>Игра на экран</h2>
       <ol id="d-shagi"></ol>
       <button id="d-kopia" type="button" class="doska knop k2">Скопировать ссылку</button>
       <p>Мы за тобой не следим: ни регистрации, ни рекламы, ни куки. Счёт лежит только у тебя в браузере. К нам улетает лишь фраза, которую ты сам подкинул.</p>
@@ -121,9 +121,9 @@
   </section>
 
 </main>
-<script src="frazy.js"></script>
-<script src="narod.js"></script>
-<script src="bayki.js"></script>
-<script src="igra.js"></script>
+<script src="frazy.js?v=3"></script>
+<script src="narod.js?v=3"></script>
+<script src="bayki.js?v=3"></script>
+<script src="igra.js?v=3"></script>
 </body>
 </html>
