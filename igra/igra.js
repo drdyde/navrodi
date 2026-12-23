@@ -639,6 +639,21 @@ function какСохранить() {
 эл("d-zakryt").addEventListener("click", function () { эл("domoj").hidden = true; });
 эл("d-kopia").addEventListener("click", function () { var b = this; try { navigator.clipboard.writeText(ИГРА.сайт.адрес).then(function () { b.textContent = "Скопировано!"; }, function () { b.textContent = ИГРА.сайт.адрес; }); } catch (e) { b.textContent = ИГРА.сайт.адрес; } });
 if (наСайте && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});   // чтобы игра открывалась и без интернета
+// приложение висело свёрнутым, а на сайте уже новое: обновляемся сами, но не посреди эфира и не под рукой у пишущего
+var своя = (/\?v=(\d+)/.exec((document.querySelector('script[src*="igra.js"]') || {}).src) || [])[1], смотрел = Date.now();
+function свежее() {
+  if (!наСайте || !своя || document.hidden || Date.now() - смотрел < 20000) return;
+  смотрел = Date.now();
+  fetch("./", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (т) {
+    var н = (/igra\.js\?v=(\d+)/.exec(т) || [])[1];
+    if (!н || +н <= +своя || ["старт", "программа"].indexOf(И.режим) < 0 || !эл("kniga").hidden || !эл("domoj").hidden) return;
+    try { if (sessionStorage.getItem("zapikai_v") === н) return; sessionStorage.setItem("zapikai_v", н); } catch (e) { return; }
+    location.reload();
+  }).catch(function () {});
+}
+document.addEventListener("visibilitychange", свежее);
+window.addEventListener("focus", свежее);
+setInterval(свежее, 60000);
 наЭкран();
 связь();
 requestAnimationFrame(function (t) { прошлый = t; кадр(t); });
