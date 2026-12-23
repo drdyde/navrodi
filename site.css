@@ -64,6 +64,8 @@ h2{font-family:"Amatic SC",cursive;font-size:2.6rem;margin:44px 0 14px}
 .plate.t4{background-color:var(--cream);transform:rotate(1.5deg);margin-left:12%}
 .plate.t2{background-color:var(--green);transform:rotate(-1deg);margin-left:24%}
 .plate.t3{background-color:var(--brick);color:var(--cream);transform:rotate(1deg);margin-left:6%}
+.plate.t5{background-color:#f2b01e;transform:rotate(1.2deg)}
+.plate.t6{background-color:#6f93c4;transform:rotate(1.4deg)}
 .plate:hover{transform:rotate(0) translate(2px,2px)}
 .soon{cursor:default}
 
@@ -129,7 +131,7 @@ h1 .eyes{vertical-align:2px;margin-left:10px}
 .pw.t4 .tyk{color:var(--green);border-color:var(--green)}
 .pw{position:relative;display:inline-block;max-width:100%}
 .pw .plate{margin-left:0 !important}
-.pw.t4{margin-left:12%} .pw.t2{margin-left:24%} .pw.t3{margin-left:6%}
+.pw.t5{margin-left:8%} .pw.t6{margin-left:10%} .pw.t4{margin-left:12%} .pw.t2{margin-left:24%} .pw.t3{margin-left:6%}
 @keyframes tyk{0%,70%,100%{transform:rotate(8deg) scale(1)}80%{transform:rotate(4deg) scale(1.18)}90%{transform:rotate(10deg) scale(.95)}}
 .plate:active{transform:rotate(0) translate(3px,5px) !important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))}
 .tg-ico{flex:none;margin-right:2px}

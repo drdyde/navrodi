@@ -10,6 +10,7 @@ var ССЫЛКИ = {
   telegram:   "https://t.me/navrodi",
   youtube:    "https://www.youtube.com/@PiiPecPodcast",   // пусто = кнопки YouTube нет. Канал «пИИп-ец Подкаст»
   bot:        "https://t.me/navrodi_podcast_bot",
+  vk:         "https://vk.com/piipecpodcast",             // пусто = кнопки ВКонтакте нет
   tiktok:     "",   // появится — вписать ссылку, кнопка добавится сама
   kopilka:    ""    // ссылка на донаты (появится — кнопка оживёт)
 };
@@ -153,9 +154,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var кнопки = document.getElementById("knopki");
   if (кнопки) кнопки.innerHTML =
+    '<a class="plate t5" href="igra/"><b>Материшься? ' + робот("#c4573a", 38, "мат") + '</b><span>а с умом? слабо проверить</span><i class="tyk">не жми!</i></a>' +
     ссылка(ССЫЛКИ.telegram, "<b>" + самолётик(34) + "Телеграм</b><span>полные выпуски</span><i class=\"tyk\">тык!</i>", "plate t1") +
     ссылка(ССЫЛКИ.bot, "<b>Чё за Навроди? " + робот("#eadfc8", 34, "думает") + "</b><span>что это? кто это? написать ✍️</span><i class=\"tyk\">клац!</i>", "plate t4") +
     (ССЫЛКИ.youtube ? ссылка(ССЫЛКИ.youtube, "<b>YouTube</b><span>пИИп-ец Подкаст, эфИИры</span><i class=\"tyk\">жми!</i>", "plate t2") : "") +
+    (ССЫЛКИ.vk ? ссылка(ССЫЛКИ.vk, "<b>ВКонтакте</b><span>мы и там сидим</span><i class=\"tyk\">хлоп!</i>", "plate t6") : "") +
     (ССЫЛКИ.tiktok ? ссылка(ССЫЛКИ.tiktok, "<b>TikTok</b><span>коротко</span><i class=\"tyk\">дави!</i>", "plate t3") : "");
 
   var gosti = document.getElementById("gosti");
@@ -186,7 +189,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var podval = document.getElementById("podval");
   if (podval) podval.innerHTML = '<div class="wrap"><img src="avatar.jpg" alt="" width="40" height="40">' +
-    '<span>' + ссылка(ССЫЛКИ.telegram, "Телеграм") + ' ' + (ССЫЛКИ.youtube ? ссылка(ССЫЛКИ.youtube, "YouTube") + ' ' : '') + ссылка(ССЫЛКИ.bot, "Написать") + (ССЫЛКИ.tiktok ? ' ' + ссылка(ССЫЛКИ.tiktok, "TikTok") : '') + '</span></div>';
+    '<span>' + ссылка(ССЫЛКИ.telegram, "Телеграм") + ' ' + (ССЫЛКИ.youtube ? ссылка(ССЫЛКИ.youtube, "YouTube") + ' ' : '') + (ССЫЛКИ.vk ? ссылка(ССЫЛКИ.vk, "ВКонтакте") + ' ' : '') + ссылка(ССЫЛКИ.bot, "Написать") + (ССЫЛКИ.tiktok ? ' ' + ссылка(ССЫЛКИ.tiktok, "TikTok") : '') + '</span></div>';
 
   // штампик «тык!» выносим из дощечки, чтобы рваный край его не обрезал
   [].forEach.call(document.querySelectorAll(".plate"), function (p) {
