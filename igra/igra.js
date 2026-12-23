@@ -165,7 +165,10 @@ var недослушал = null;
 function неслышал() { return АНЕКДОТЫ.filter(function (а) { return !К.анекдоты[а.id]; }); }
 function анекдот(б) {
   var новые = неслышал(), круг = АНЕКДОТЫ.filter(function (а) { return а.id !== К.прошлый; });
-  var а = АНЕКДОТЫ.filter(function (а) { return а.id === недослушал; })[0] || случ(новые.length ? новые : круг);
+  // первым всегда «Нюанс»; ссылка /igra/#nyuans открывает его и тому, кто уже слышал
+  var зов = location.hash.slice(1) || (новые.length === АНЕКДОТЫ.length ? "nyuans" : "");
+  var а = АНЕКДОТЫ.filter(function (а) { return а.id === (недослушал || зов); })[0] || случ(новые.length ? новые : круг);
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   return Object.assign({}, б, { строки: а.строки, роли: а.роли, точка: а.точка, кто: а.кто || б.кто, шутка: а });
 }
 // «@Петька Василий Иваныч…»: говорит Петька, а лицо у него того, кто записан в ролях
@@ -563,7 +566,7 @@ function хвастаться() {
 }
 
 /* ---------- кнопки ---------- */
-эл("pusk").addEventListener("click", function () { звукВкл(); if (К.всего || К.байки[БАЙКИ[0].id]) программа(); else начать(0); });
+эл("pusk").addEventListener("click", function () { if (АНЕКДОТЫ.some(function (а) { return "#" + а.id === location.hash; })) return начать(БАЙКИ.findIndex(function (б) { return б.анекдоты; })); звукВкл(); if (К.всего || К.байки[БАЙКИ[0].id]) программа(); else начать(0); });
 эл("dalshe").addEventListener("click", function () { начать(И.дальше); });
 эл("k-programme").addEventListener("click", программа);
 ["k-kostru", "k-kostru2"].forEach(function (id) { эл(id).addEventListener("click", function () { костёр(); }); });
