@@ -22,6 +22,10 @@ h2{font-family:"Amatic SC",cursive;font-size:2.6rem;margin:44px 0 14px}
 #shapka nav{display:flex;flex-wrap:wrap;gap:8px 18px}
 #shapka nav a{color:var(--cream);text-decoration:none;font-family:"Amatic SC",cursive;font-weight:700;font-size:1.65rem;line-height:1.1;padding:2px 0;border-bottom:3px solid rgba(234,223,200,.35);display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
 #shapka nav .robot{vertical-align:middle}
+/* ровно: на компе одна строка, на телефоне две */
+#shapka nav{width:100%;justify-content:space-between;gap:8px 10px}
+@media(min-width:700px){#shapka nav{flex-wrap:nowrap}}
+@media(max-width:699px){#shapka nav{justify-content:flex-start;gap:10px 14px}#shapka nav a{font-size:clamp(1.3rem,6.5vw,1.65rem)}#shapka nav a:nth-child(n+3):not(:last-child){order:1}}
 #shapka nav a[aria-current="page"]{border-bottom-color:var(--orange)}
 #shapka nav a:hover{color:var(--orange)}
 .glavnaya #shapka .home span{display:none}
