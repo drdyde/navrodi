@@ -214,10 +214,10 @@ body:not(.idet) #tablo,body:not(.idet) #doroga{visibility:hidden}
 
 /* игру на экран */
 .tiho{font-size:13px;color:var(--cream);opacity:.75;margin-top:2px}
-#domoj{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:rgba(15,10,6,.78);overflow:auto}#domoj[hidden]{display:none}
-#domoj .list{width:min(380px,100%);background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:16px 12px 18px 11px;padding:16px 20px 10px;display:flex;flex-direction:column;align-items:center;gap:12px}
-#domoj h2{font:700 40px/1 "Amatic SC",cursive;margin:0}#domoj ol{margin:0;padding-left:22px;align-self:stretch;font-size:17px;line-height:1.35}#domoj li+li{margin-top:8px}
-#domoj p{margin:0;font-size:14px;line-height:1.4}#domoj .tekstom{color:var(--ink)}
+.okno{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:rgba(15,10,6,.78);overflow:auto}.okno[hidden]{display:none}
+.okno .list{width:min(380px,100%);background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:16px 12px 18px 11px;padding:16px 20px 10px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.okno h2{font:700 40px/1 "Amatic SC",cursive;margin:0}.okno ol{margin:0;padding-left:22px;align-self:stretch;font-size:17px;line-height:1.35}.okno li+li{margin-top:8px}
+.okno p{margin:0;font-size:14px;line-height:1.4}.okno .tekstom{color:var(--ink)}
 #k-zavtra{font-size:13px;color:var(--muted)}#k-text{margin:0}
 
 /* хвост фразы виден заранее, слово вместо прочерка доползает само */
@@ -236,3 +236,24 @@ body:not(.idet) #tablo,body:not(.idet) #doroga{visibility:hidden}
 #konec .kostrik{margin-top:10px;flex:none}
 /* соль анекдота */
 #puzyr.sol{background:var(--yellow)}#puzyr.sol::before{border-bottom-color:var(--yellow)}#puzyr.sol #nachalo{font-size:clamp(46px,14vw,64px);line-height:1;animation:shlep .3s ease-out}
+
+/* книга жалоб */
+.app.kniga{background:#c4573a;animation-delay:1.3s;margin:6px 0 10px}.app.kniga svg{width:46px;height:46px;display:block;overflow:visible}
+.pero{transform-origin:30px 26px;animation:pishet 1.1s infinite alternate ease-in-out}@keyframes pishet{from{transform:translate(-7px,2px) rotate(-5deg)}to{transform:translate(1px,-1px) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.pero{animation:none}}
+#kn-forma,#kn-gotovo{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:10px}#kn-forma[hidden],#kn-gotovo[hidden]{display:none}
+#kn-tekst,#kn-imya{width:100%;font:500 17px/1.35 "Rubik",sans-serif;color:var(--ink);background:#fff6e0;border:3px solid var(--ink);border-radius:11px;padding:9px 12px;-webkit-user-select:text;user-select:text;resize:none}
+#kn-tekst{background:repeating-linear-gradient(#fff6e0 0 22px,#d9c9a4 22px 23px);line-height:23px;padding-top:4px}
+#kn-tekst:focus-visible,#kn-imya:focus-visible{outline:3px solid var(--orange)}
+#kn-otvet{color:#a33a1f;font-weight:600;text-align:center}#kn-otvet:empty{display:none}#kn-poslat:disabled{opacity:.45}
+.krupno{font:700 34px/1.05 "Amatic SC",cursive!important;text-align:center}
+.ryadkom{display:flex;justify-content:center;flex:none}
+#puzyr.sol.dlinno #nachalo{font-size:clamp(36px,10.6vw,48px)}@media(max-height:600px){#puzyr.sol #nachalo{font-size:44px}#puzyr.sol.dlinno #nachalo{font-size:36px}}
+#kniga h2{text-align:center}
+
+/* куда уйти из игры */
+.nadoelo{font-size:14px;color:var(--cream);margin:10px 0 6px;flex:none}
+.kuda{display:flex;gap:10px;width:min(420px,100%);flex:none;margin-bottom:12px}
+.ujti{flex:1;min-width:0;text-align:center;text-decoration:none;color:#fff;border:4px solid var(--ink);border-radius:14px 11px 15px 10px;padding:8px 6px 6px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.ujti b{display:block;font:700 27px/1 "Amatic SC",cursive;white-space:nowrap}.ujti small{display:block;font:500 12.5px/1.2 "Rubik",sans-serif;margin-top:2px;opacity:.95}
+.ujti.yt{background:#d8261c}.ujti.vk{background:#2f6fd0}.ujti:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}

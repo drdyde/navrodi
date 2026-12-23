@@ -16,7 +16,7 @@
 <link rel="manifest" href="igra.webmanifest">
 <link rel="apple-touch-icon" href="ikonka-192.png">
 <link rel="icon" href="ikonka-192.png" type="image/png">
-<link rel="stylesheet" href="igra.css?v=5">
+<link rel="stylesheet" href="igra.css?v=6">
 </head>
 <body>
 <main id="igra">
@@ -69,6 +69,9 @@
     <button id="k-kostru" type="button" class="kostrik"></button>
     <button id="na-ekran2" type="button" class="app" hidden><img src="ikonka-192.png" alt=""><span><b>Скачать приложение</b><small>Чтобы не потерять игру</small></span></button>
     <div id="spisok"></div>
+    <button id="k-knige" type="button" class="app kniga"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M7 8 Q15 4 23 9 V40 Q15 35 7 39 Z" fill="#eadfc8" stroke="#1a1612" stroke-width="3" stroke-linejoin="round"/><path d="M39 8 Q31 4 23 9 V40 Q31 35 39 39 Z" fill="#fff6e0" stroke="#1a1612" stroke-width="3" stroke-linejoin="round"/><path d="M11 15 l8 1 M11 21 l8 1 M11 27 l6 1" stroke="#c4573a" stroke-width="2.4" stroke-linecap="round"/><path class="pero" d="M42 6 L30 22 L28 28 L34 25 L45 10 Z" fill="#f2b01e" stroke="#1a1612" stroke-width="2.6" stroke-linejoin="round"/></svg><span><b>Книга жалоб и предложений</b><small>Чё не так? Чего добавить? Пиши</small></span></button>
+    <p class="nadoelo">Надоело пикать? Глянь, что новенького</p>
+    <div id="kuda2" class="kuda"></div>
   </section>
 
   <section id="koster" class="ekran" hidden>
@@ -107,24 +110,44 @@
       <button id="k-programme" type="button" class="doska knop k2">Программа</button>
     </div>
     <button id="k-kostru2" type="button" class="kostrik" hidden></button>
-    <button id="hvast" type="button" class="tekstom">Похвастаться</button>
-    <a id="ssylka" target="_blank" rel="noopener"></a>
+    <div class="ryadkom"><button id="hvast" type="button" class="tekstom">Похвастаться</button><button id="k-knige2" type="button" class="tekstom">Книга жалоб</button></div>
+    <p class="nadoelo">Надоело пикать? Глянь, что новенького</p>
+    <div id="kuda" class="kuda"></div>
   </section>
 
-  <section id="domoj" role="dialog" aria-label="Игру на экран" hidden>
+  <section id="domoj" class="okno" role="dialog" aria-label="Игру на экран" hidden>
     <div class="list">
       <h2>Игра на экран</h2>
       <ol id="d-shagi"></ol>
       <button id="d-kopia" type="button" class="doska knop k2">Скопировать ссылку</button>
-      <p>Мы за тобой не следим: ни регистрации, ни рекламы, ни куки. Счёт лежит только у тебя в браузере. К нам улетает лишь фраза, которую ты сам подкинул.</p>
+      <p>Мы за тобой не следим: ни регистрации, ни рекламы, ни куки. Счёт лежит только у тебя в браузере. К нам улетает лишь то, что ты сам написал: фраза для костра или запись в книгу жалоб.</p>
       <button id="d-zakryt" type="button" class="tekstom">Понятно</button>
     </div>
   </section>
 
+  <section id="kniga" class="okno" role="dialog" aria-label="Книга жалоб и предложений" hidden>
+    <div class="list">
+      <h2>Книга жалоб и предложений</h2>
+      <div id="kn-forma">
+        <p>Где скучно, где непонятно, какая фраза режет ухо, что добавить. Читаем всё, честно.</p>
+        <textarea id="kn-tekst" rows="5" maxlength="500" aria-label="Жалоба или предложение" placeholder="Товарищ директор! Анекдоты смешные, а вот…"></textarea>
+        <input id="kn-imya" maxlength="20" autocomplete="off" aria-label="Кто пишет" placeholder="Кто пишет (можно пусто)">
+        <p id="kn-otvet" role="alert"></p>
+        <button id="kn-poslat" type="button" class="doska knop k2">Записать!</button>
+        <button id="kn-zakryt" type="button" class="tekstom">Передумал</button>
+      </div>
+      <div id="kn-gotovo" hidden>
+        <p class="krupno">Записано! Меры примем. Навроди…</p>
+        <button id="kn-zakryt2" type="button" class="doska knop k2">Играть дальше</button>
+      </div>
+    </div>
+  </section>
+
 </main>
-<script src="frazy.js?v=5"></script>
-<script src="narod.js?v=5"></script>
-<script src="bayki.js?v=5"></script>
-<script src="igra.js?v=5"></script>
+<script src="frazy.js?v=6"></script>
+<script src="narod.js?v=6"></script>
+<script src="bayki.js?v=6"></script>
+<script src="anekdoty.js?v=6"></script>
+<script src="igra.js?v=6"></script>
 </body>
 </html>
