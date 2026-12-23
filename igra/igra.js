@@ -38,13 +38,16 @@ function робот(цвет, лицо) {
 }
 
 /* ---------- звук: всё рождается в коде, файлов нет ---------- */
-var зв = { ctx: null, есть: помню("zvuk") !== "0" };
+// "1" = всё, "2" = всё, кроме хохм, "0" = тишина
+var зв = { ctx: null, есть: помню("zvuk") !== "0", хохмы: помню("zvuk") !== "0" && помню("zvuk") !== "2" };
+function хохмить(случай, тише) { if (!зв.хохмы || !зв.ctx) return false; return случай === "вау" ? хохма.играть("вау", зв.ctx, зв.out, тише) : хохма.любая(случай, зв.ctx, зв.out); }
 function звукВкл() {
   if (!зв.ctx) try {
     зв.ctx = new (window.AudioContext || window.webkitAudioContext)();
     зв.out = зв.ctx.createDynamicsCompressor(); зв.out.connect(зв.ctx.destination);
   } catch (e) { return; }
   if (зв.ctx.state !== "running") зв.ctx.resume();
+  if (зв.хохмы) хохма.грузить(зв.ctx);
 }
 function тон(тип, f1, f2, длина, громк, через, фильтр) {
   if (!зв.есть || !зв.ctx) return;
@@ -83,8 +86,8 @@ var звуки = {
   укулеле: function (низ) { (низ ? [294, 247, 220, 165] : [392, 262, 330, 440, 523]).forEach(function (f, i) { тон("triangle", f, f * 0.997, 0.7, 0.24, i * (низ ? 0.13 : 0.05)); }); }
 };
 function кнопкаЗвука() {
-  эл("zvuk").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#eadfc8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="#eadfc8"/>' + (зв.есть ? '<path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>') + '</svg>';
-  эл("zvuk").setAttribute("aria-pressed", String(зв.есть));
+  эл("zvuk").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#eadfc8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="#eadfc8"/>' + (зв.хохмы ? '<path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>' : зв.есть ? '<path d="M15.5 9a4.5 4.5 0 0 1 0 6"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>') + '</svg>';
+  эл("zvuk").setAttribute("aria-label", "Звук: " + (зв.хохмы ? "всё" : зв.есть ? "без хохм" : "выключен"));
 }
 
 /* ---------- карьера: хранится в браузере игрока ---------- */
@@ -279,7 +282,7 @@ function решить(что) {
   эл("shtamp").textContent = штамп; эл("replika").textContent = речь;
   о.className = вид; void о.offsetWidth; о.classList.add("vid");
   if (плюс) {
-    if (!ф.урок) { if (ф.ключ) К.копилка[ф.ключ] = 1; И.серия++; И.пипов += плюс; летит("+" + плюс); if (И.серия === 5 || И.серия === 10 || И.серия === 20) { эл("podskazka").textContent = И.серия + " подряд! Палец огонь"; звуки.чуйка(); } }
+    if (!ф.урок) { if (ф.ключ) К.копилка[ф.ключ] = 1; И.серия++; И.пипов += плюс; летит("+" + плюс); if (И.серия === 5 || И.серия === 10 || И.серия === 20) { эл("podskazka").textContent = И.серия + " подряд! Палец огонь"; if (И.серия < 10 || (И.байка && И.строка > И.строки.length - 3) || !хохмить("вау", 0.7)) звуки.чуйка(); } }
   } else if (ф.урок) эл("podskazka").textContent = И.урок < 2 ? "Там «па-пе», а не «по-пи». Ещё разок" : "Хрен это не мат. Ещё разок";
   else if (прощаю) { помню("lovushka", "1"); эл("podskazka").textContent = "На первый раз прощаю"; }
   else {
@@ -552,7 +555,7 @@ function конец() {
   эл("hvast").textContent = "Похвастаться";
   эл("k-kostru2").hidden = подкинул() || осталось() > 2; if (!эл("k-kostru2").hidden) рисоватьКостёр("k-kostru2");
   document.body.className = ""; эл("konec").hidden = false; эл("konec").scrollTop = 0; эл("konec").className = "ekran";
-  звуки.укулеле(!хорошо);
+  if (!хохмить(хорошо ? "выиграл" : "проиграл")) звуки.укулеле(!хорошо);
   var мойИ = И;
   setTimeout(function () { if (И !== мойИ) return; рисоватьСтупень("stupen2", было); requestAnimationFrame(function () { setTimeout(function () { if (И !== мойИ) return; рисоватьСтупень("stupen2", К.всего); if (повышен) звуки.чуйка(); else звуки.дзынь(); эл("stupen2").classList.toggle("rost", повышен); }, 500); }); }, 200);
 }
@@ -580,7 +583,11 @@ if (ИГРА.площадка === "вк") [].forEach.call(document.querySelector
 эл("hvast").addEventListener("click", хвастаться);
 эл("knopka").addEventListener("pointerdown", function (e) { e.preventDefault(); нажал(); });
 эл("knopka").addEventListener("contextmenu", function (e) { e.preventDefault(); });
-эл("zvuk").addEventListener("click", function () { зв.есть = !зв.есть; помню("zvuk", зв.есть ? "1" : "0"); звукВкл(); кнопкаЗвука(); this.blur(); });
+эл("zvuk").addEventListener("click", function () {                 // по кругу: всё, без хохм, тишина
+  if (зв.хохмы) зв.хохмы = false; else if (зв.есть) зв.есть = false; else зв.есть = зв.хохмы = true;
+  помню("zvuk", зв.хохмы ? "1" : зв.есть ? "2" : "0"); звукВкл(); кнопкаЗвука(); this.blur();
+  if (И.режим === "игра" && !(ф && ф.урок)) эл("podskazka").textContent = зв.хохмы ? "Звук: всё, с хохмами" : зв.есть ? "Звук: без хохм" : "Тишина в студии";
+});
 document.addEventListener("keydown", function (e) {
   if (И.режим !== "игра" || (e.code !== "Space" && e.code !== "Enter")) return;
   e.preventDefault(); if (!e.repeat) нажал();
