@@ -270,3 +270,10 @@ body:not(.idet) #tablo,body:not(.idet) #doroga{visibility:hidden}
 .na-sajt{position:absolute;left:8px;top:9px;z-index:3;font-size:23px;padding:7px 15px 5px 13px;text-decoration:none;background-color:var(--orange);transform:rotate(-2.5deg)}.na-sajt[hidden]{display:none}.na-sajt:active{transform:rotate(-2.5deg) translateY(2px)}
 #programma,#konec{padding-top:50px}.kopi{font-size:12px;margin-top:3px}.kopi b{color:var(--yellow);font-weight:700}
 @media(max-height:600px){.na-sajt{font-size:20px;top:6px}#programma,#konec{padding-top:42px}}
+
+/* выход, пауза, звук посреди эфира */
+#tablo{grid-template-columns:max-content 38px max-content 1fr auto 44px}
+#nazad{display:inline-block;width:auto;height:auto;font-size:25px;padding:10px 12px 7px 10px;transform:rotate(-2deg)}#nazad:active{transform:rotate(-2deg) translateY(2px)}
+#stop{width:38px;height:44px;display:grid;place-items:center}#stop svg{width:26px;height:26px}
+@media(max-width:440px){#tablo{grid-template-columns:max-content 38px max-content 1fr 42px;gap:4px}#lampa,#seriya{display:none}#zhizni{gap:3px}#zhizni svg{width:30px;height:32px}#zvuk{width:42px}}
+#pauza{background:rgba(15,10,6,.93)}#pauza .list{padding:20px 16px 22px;gap:14px}#pauza h2{font-size:46px}#pauza .knop{font-size:34px;padding:12px 26px 9px}.k3{background-color:var(--yellow)}

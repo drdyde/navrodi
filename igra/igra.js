@@ -42,10 +42,11 @@ function робот(цвет, лицо) {
 // "1" = всё, "2" = всё, кроме хохм, "0" = тишина
 var зв = { ctx: null, есть: помню("zvuk") !== "0", хохмы: помню("zvuk") !== "0" && помню("zvuk") !== "2" };
 function хохмить(случай, тише) { if (!зв.хохмы || !зв.ctx) return false; return случай === "вау" ? хохма.играть("вау", зв.ctx, зв.out, тише) : хохма.любая(случай, зв.ctx, зв.out); }
+function кран() { if (зв.кран) зв.кран.gain.value = зв.есть ? 1 : 0; }   // тишина глушит и то, что уже звучит
 function звукВкл() {
   if (!зв.ctx) try {
     зв.ctx = new (window.AudioContext || window.webkitAudioContext)();
-    зв.out = зв.ctx.createDynamicsCompressor(); зв.out.connect(зв.ctx.destination);
+    зв.out = зв.ctx.createDynamicsCompressor(); зв.кран = зв.ctx.createGain(); зв.out.connect(зв.кран); зв.кран.connect(зв.ctx.destination); кран();
   } catch (e) { return; }
   if (зв.ctx.state !== "running") зв.ctx.resume();
   if (зв.хохмы) хохма.грузить(зв.ctx);
@@ -581,8 +582,22 @@ function хвастаться() {
 эл("pusk").addEventListener("click", function () { if (АНЕКДОТЫ.some(function (а) { return "#" + а.id === location.hash; })) return начать(БАЙКИ.findIndex(function (б) { return б.анекдоты; })); звукВкл(); if (К.всего || К.байки[БАЙКИ[0].id]) программа(); else начать(0); });
 эл("dalshe").addEventListener("click", function () { начать(И.дальше); });
 эл("k-programme").addEventListener("click", программа);
-// стрелка посреди эфира: бросить и уйти в программу. Анекдот потом начнётся с того же
-эл("nazad").addEventListener("click", function () { if (И.режим !== "игра") return; if (И.байка && И.байка.шутка) недослушал = И.байка.шутка.id; this.blur(); программа(); });
+// посреди эфира: «Меню» бросает эфир и уводит в меню игры, анекдот потом начнётся с того же. Пауза останавливает всё
+function вМеню() { if (И.режим !== "игра" && И.режим !== "пауза") return; if (И.байка && И.байка.шутка) недослушал = И.байка.шутка.id; эл("pauza").hidden = true; программа(); }
+function пауза() { if (И.режим !== "игра") return; И.режим = "пауза"; звукПаузы(); эл("pauza").hidden = false; эл("p-dalshe").focus({ preventScroll: true }); }
+function продолжить() {
+  if (И.режим !== "пауза") return;
+  эл("pauza").hidden = true; звукВкл(); эл("knopka").classList.remove("zovi");
+  if (ф && !ф.решено) { if (ф.точка) точка(И.байка); else следующая(700); рисоватьГостя(); }   // недосказанную фразу гость начинает заново
+  И.режим = "игра";
+}
+function звукПаузы() { эл("p-zvuk").textContent = зв.есть ? "Выключить звук" : "Включить звук"; }
+эл("nazad").addEventListener("click", function () { this.blur(); вМеню(); });
+эл("p-menyu").addEventListener("click", вМеню);
+эл("stop").addEventListener("click", function () { this.blur(); пауза(); });
+эл("p-dalshe").addEventListener("click", продолжить);
+эл("p-zvuk").addEventListener("click", function () { зв.есть = зв.хохмы = !зв.есть; помню("zvuk", зв.есть ? "1" : "0"); звукВкл(); кран(); кнопкаЗвука(); звукПаузы(); });
+document.addEventListener("keydown", function (e) { if (e.code !== "Escape" || e.repeat) return; if (И.режим === "игра") пауза(); else продолжить(); });
 if (ИГРА.площадка === "вк") [].forEach.call(document.querySelectorAll(".na-sajt"), function (a) { a.hidden = true; });
 ["k-kostru", "k-kostru2"].forEach(function (id) { эл(id).addEventListener("click", function () { костёр(); }); });
 эл("k-nazad").addEventListener("click", программа);
@@ -592,8 +607,9 @@ if (ИГРА.площадка === "вк") [].forEach.call(document.querySelector
 эл("hvast").addEventListener("click", хвастаться);
 эл("knopka").addEventListener("pointerdown", function (e) { e.preventDefault(); нажал(); });
 эл("knopka").addEventListener("contextmenu", function (e) { e.preventDefault(); });
-эл("zvuk").addEventListener("click", function () {                 // по кругу: всё, без хохм, тишина
-  if (зв.хохмы) зв.хохмы = false; else if (зв.есть) зв.есть = false; else зв.есть = зв.хохмы = true;
+эл("zvuk").addEventListener("click", function () {                 // первое нажатие сразу глушит всё, потом без хохм, потом снова всё
+  if (зв.хохмы) зв.есть = зв.хохмы = false; else if (!зв.есть) зв.есть = true; else зв.хохмы = true;
+  кран();
   помню("zvuk", зв.хохмы ? "1" : зв.есть ? "2" : "0"); звукВкл(); кнопкаЗвука(); this.blur();
   if (И.режим === "игра" && !(ф && ф.урок)) эл("podskazka").textContent = зв.хохмы ? "Звук: всё, с хохмами" : зв.есть ? "Звук: без хохм" : "Тишина в студии";
 });

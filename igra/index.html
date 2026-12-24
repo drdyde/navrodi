@@ -21,13 +21,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["VideoGame", "WebApplication"], "name": "Запикай базар!", "url": "https://navrodi.com/igra/", "description": "Запикай базар! Смешная народная игра онлайн, без регистрации и рекламы. Ты звукорежиссёр в эфире Пипец подкаста: успей запикать мат и не запикай папу. Поговорки, переделки, анекдоты.", "image": "https://navrodi.com/igra/ikonka-512.png", "inLanguage": "ru", "genre": "Юмор", "applicationCategory": "GameApplication", "operatingSystem": "Any", "gamePlatform": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Сергей Навроди", "url": "https://navrodi.com/kto.html"}}]}</script>
 <!--/поиск-->
 <link rel="icon" href="ikonka-192.png" type="image/png">
-<link rel="stylesheet" href="igra.css?v=21">
+<link rel="stylesheet" href="igra.css?v=22">
 </head>
 <body>
 <main id="igra">
 
   <header id="tablo">
-    <button id="nazad" type="button" aria-label="Назад в программу передач"><svg viewBox="0 0 24 24" fill="none" stroke="#eadfc8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5 L7 12.300 L15 19.500"/></svg></button>
+    <button id="nazad" type="button" class="doska" aria-label="Выйти в меню игры">← Меню</button>
+    <button id="stop" type="button" aria-label="Пауза"><svg viewBox="0 0 24 24" fill="#eadfc8"><path d="M5.500 4.500 L10 4 L10.300 20 L6 19.600 Z M14 4.200 L18.600 4.600 L18.200 19.800 L13.800 20 Z"/></svg></button>
     <div class="ochki"><b id="ochki">0</b><span id="seriya"></span></div>
     <div id="zhizni" role="img" aria-label="Жизни: 3"></div>
     <i id="lampa"></i>
@@ -140,6 +141,15 @@
     </div>
   </section>
 
+  <section id="pauza" class="okno" role="dialog" aria-label="Пауза" hidden>
+    <div class="list">
+      <h2>Пауза</h2>
+      <button id="p-dalshe" type="button" class="doska knop">▶ Играть дальше</button>
+      <button id="p-zvuk" type="button" class="doska knop k2">Выключить звук</button>
+      <button id="p-menyu" type="button" class="doska knop k3">← В меню игры</button>
+    </div>
+  </section>
+
   <section id="kniga" class="okno" role="dialog" aria-label="Книга жалоб и предложений" hidden>
     <div class="list">
       <h2>Книга жалоб и предложений</h2>
@@ -159,12 +169,12 @@
   </section>
 
 </main>
-<script src="elka.js?v=21"></script>
-<script src="frazy.js?v=21"></script>
-<script src="narod.js?v=21"></script>
-<script src="bayki.js?v=21"></script>
-<script src="anekdoty.js?v=21"></script>
-<script src="zvuki.js?v=21"></script>
-<script src="igra.js?v=21"></script>
+<script src="elka.js?v=22"></script>
+<script src="frazy.js?v=22"></script>
+<script src="narod.js?v=22"></script>
+<script src="bayki.js?v=22"></script>
+<script src="anekdoty.js?v=22"></script>
+<script src="zvuki.js?v=22"></script>
+<script src="igra.js?v=22"></script>
 </body>
 </html>
