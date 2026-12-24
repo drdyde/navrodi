@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var podval = document.getElementById("podval");
   if (podval) podval.innerHTML = '<div class="wrap"><img src="avatar.jpg" alt="" width="40" height="40">' +
-    '<span>' + ссылка(ССЫЛКИ.telegram, "Телеграм") + ' ' + (ССЫЛКИ.youtube ? ссылка(ССЫЛКИ.youtube, "YouTube") + ' ' : '') + (ССЫЛКИ.vk ? ссылка(ССЫЛКИ.vk, "ВКонтакте") + ' ' : '') + ссылка(ССЫЛКИ.bot, "Написать") + (ССЫЛКИ.tiktok ? ' ' + ссылка(ССЫЛКИ.tiktok, "TikTok") : '') + '</span></div>';
+    '<span>' + ссылка(ССЫЛКИ.telegram, "Телеграм") + ' ' + (ССЫЛКИ.youtube ? ссылка(ССЫЛКИ.youtube, "YouTube") + ' ' : '') + (ССЫЛКИ.vk ? ссылка(ССЫЛКИ.vk, "ВКонтакте") + ' ' : '') + ссылка(ССЫЛКИ.bot, "Написать") + (ССЫЛКИ.tiktok ? ' ' + ссылка(ССЫЛКИ.tiktok, "TikTok") : '') + '</span></div><p class="kopi">© 2026 Навроди <i>&amp;</i> Claude</p>';
 
   // штампик «тык!» выносим из дощечки, чтобы рваный край его не обрезал
   [].forEach.call(document.querySelectorAll(".plate"), function (p) {
