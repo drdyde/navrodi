@@ -1,7 +1,7 @@
 {
   "name": "Запикай базар!",
   "short_name": "Запикай!",
-  "description": "Аркада на одну кнопку: успей запикать мат и не запикай папу",
+  "description": "Народная матоломка: успей запикать мат и не запикай папу",
   "lang": "ru", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
   "background_color": "#1a1612", "theme_color": "#1a1612",
   "icons": [
