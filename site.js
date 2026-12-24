@@ -164,7 +164,8 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="b-tag"><span class="pod">подЪ…каст с</span> <span class="ii">И<span class="d">-</span>И</span> ' + робот("#eadfc8", 64, "подмиг") + '</div>' +
     '</div>' +
     '<img class="hero-avatar" src="avatar.jpg" alt="Навроди ржёт в наушниках, изо рта вылетает запиканный мат" width="300" height="300">' +
-    '<p class="hero-text">Трём за столом с искусственным интеллектом. Мат запикан ' + робот("#e8892f", 30, "мат") + ' чтобы не упасть со стула.</p>';
+    '<p class="hero-text"><span>Трём за столом с искусственным интеллектом.</span>' +
+    '<b>Мат <span class="znaki" aria-hidden="true"><i>#</i><i>@</i><i>!</i><i>%</i></span> иногда даже <span class="pik">запикан</span>,<br>чтобы не упасть со стула <span class="bah" aria-hidden="true">🪑</span></b></p>';
 
   var кнопки = document.getElementById("knopki");
   if (кнопки) кнопки.innerHTML =
