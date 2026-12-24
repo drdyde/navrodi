@@ -68,7 +68,7 @@ h2{font-family:"Amatic SC",cursive;font-size:2.6rem;margin:44px 0 14px}
 .plate.t4{background-color:var(--cream);transform:rotate(1.5deg);margin-left:12%}
 .plate.t2{background-color:var(--green);transform:rotate(-1deg);margin-left:24%}
 .plate.t3{background-color:var(--brick);color:var(--cream);transform:rotate(1deg);margin-left:6%}
-.plate.t5{background-color:#f2b01e;transform:rotate(1.2deg);margin-left:8%;padding:11px 40px 12px}.plate.t5 b{font-size:clamp(2rem,9.4vw,2.7rem);gap:10px}.plate.t5 b svg{flex:none}
+.plate.t5{background-color:#f2b01e;transform:rotate(1.2deg);margin-left:8%;padding:11px 40px 12px}.plate.t5 b{font-size:clamp(2rem,9.4vw,2.7rem);gap:10px}.plate .lom{font-weight:700;font-size:1.05rem;letter-spacing:.02em}.lom i{font-style:normal;font-size:1.25em;vertical-align:-.1em}.vzglyad{font-style:normal;font-size:.74em;letter-spacing:.08em;white-space:nowrap}
 .plate.t6{background-color:#6f93c4;transform:rotate(1.4deg)}
 .plate:hover{transform:rotate(0) translate(2px,2px)}
 .soon{cursor:default}

@@ -74,7 +74,7 @@
       "#shapka{padding-top:46px}#shapka .home{position:relative}#shapka .ng-shapka{width:46px;left:-9px;top:-21px;transform:rotate(-14deg)}" +
       ".ng-ava{position:relative;display:block;width:min(300px,70vw);margin:34px auto 0}.ng-ava .hero-avatar{margin:0}.ng-ava .ng-shapka{width:47%;left:1%;top:-13%;transform:rotate(-24deg)}" +
       ".ng-god{position:absolute;left:50%;bottom:-16px;z-index:3;white-space:nowrap;font:700 2.1rem/1 'Amatic SC',cursive;color:#1a1612;background:#eadfc8;padding:8px 26px 5px;transform:translateX(-50%) rotate(-3deg);clip-path:polygon(1% 8%,30% 0,62% 5%,97% 0,99% 40%,100% 96%,60% 95%,25% 100%,1% 96%,2% 45%)}.ng-ava+.hero-text{margin-top:34px}" +
-      ".board{overflow:visible}#knopki{margin-top:104px}.pw .ng-sneg-kr{top:-6px;transform:rotate(1.200deg)}.pw .ng-chel{width:62px;bottom:calc(100% - 13px);z-index:1}.pw.t5 .tyk{top:auto;bottom:-22px;z-index:3}.pw .d{left:9%}.pw .v{right:13%;animation-delay:-1.3s}") +
+      ".board{overflow:visible}#knopki{margin-top:104px}.pw .ng-sneg-kr{top:-6px;transform:rotate(1.200deg)}.pw .ng-chel{width:62px;bottom:calc(100% - 13px);z-index:1}.pw.t5 .tyk{top:auto;bottom:-17px;right:-20px;z-index:3}.pw .e{bottom:calc(100% - 5px);width:74px;left:calc(48% - 37px);animation-delay:-.7s}.pw .d{left:9%}.pw .v{right:13%;animation-delay:-1.3s}") +
     "@media(prefers-reduced-motion:reduce){.ng-sneg{display:none}.ng-l,.ng-chel{animation:none}}";
   document.head.appendChild(стиль);
 
@@ -92,7 +92,7 @@
     document.body.style.position = "relative"; document.body.appendChild(гирлянда(Math.ceil(document.documentElement.clientWidth / 116) + 1));
     вставить(document.querySelector("#shapka .home"), шап);
     var а = document.querySelector(".hero-avatar"); if (а) вставить(обернуть(а, "ng-ava"), шап + '<span class="ng-god">С Новым г…одом! 🎄</span>');
-    var п = document.querySelector(".pw.t5"); if (п) вставить(п, дм + сн + сугроб);
+    var п = document.querySelector(".pw.t5"); if (п) вставить(п, дм + svg("63 63", ёлка, "ng-chel e") + сн + сугроб);
     [].forEach.call(document.querySelectorAll("svg.robot"), function (r) { вставить(r, шапка); });
   }
   document.addEventListener("DOMContentLoaded", function () { setTimeout(нарядить, 0); });
