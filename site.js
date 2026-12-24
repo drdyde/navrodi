@@ -18,7 +18,7 @@ var ССЫЛКИ = {
 // Разделы сайта (меню)
 var РАЗДЕЛЫ = [
   { id: "glavnaya",     имя: 'эф<span class="ii">ИИ</span>р', робот: true, путь: "./" },
-  { id: "igra",         имя: "Запикай базар! 🎮", путь: "igra/" },
+  { id: "igra",         имя: "Запикай базар! 🧩", путь: "igra/" },
   { id: "vypuski",      имя: "Нахули… ганили",    путь: "vypuski.html" },
   { id: "blagodarnosti",имя: "Бляя… годарности 🐖", путь: "blagodarnosti.html" },
   { id: "kto",          имя: "Анас…👀",           путь: "kto.html" }
@@ -115,7 +115,11 @@ function бандит(пипы) {
     '<span class="lever" aria-hidden="true"></span></div>';
 }
 function пипСлово(n) { var a = n % 10, b = n % 100; if (a === 1 && b !== 11) return "пип"; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return "пипа"; return "пипов"; }
-// однорукий бандит на дощечку «Играть в игру», на барабанах ПИП
+// кусочек головоломки на дощечку «Народная матоломка»
+function пазл(px) {
+  return '<svg width="' + px + '" height="' + px + '" viewBox="0 0 60 60" aria-hidden="true" fill="none"><path d="M8 20 L21 19 Q17 7 28 6 Q39 6 35 18 L49 19 L48 32 Q58 29 58 39 Q57 48 47 44 L48 56 L9 55 L10 43 Q20 47 21 38 Q20 29 9 33 Z" fill="#c4573a" stroke="#1a1612" stroke-width="3.4" stroke-linejoin="round"/><text x="34" y="43" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="13" fill="#fff6e0">#@!</text></svg>';
+}
+// однорукий бандит, на барабанах ПИП. Сейчас не стоит нигде
 function бандитик(px) {
   return '<svg width="' + px + '" height="' + px + '" viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#1a1612" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">' +
     '<path d="M47 34 H53 L54 15"/><circle cx="54" cy="12" r="4.6" fill="#c4573a"/>' +
@@ -164,7 +168,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var кнопки = document.getElementById("knopki");
   if (кнопки) кнопки.innerHTML =
-    '<a class="plate t5" href="igra/"><b>Играть в игру ' + бандитик(46) + '</b></a>' +
+    '<a class="plate t5" href="igra/"><b>Народная матоломка ' + (window.ЁЛКА ? ЁЛКА.иконка(50) : пазл(46)) + '</b><span>головоломка про наш родной мат</span><i class="tyk">смекай!</i></a>' +
     ссылка(ССЫЛКИ.telegram, "<b>" + самолётик(34) + "Телеграм</b><span>полные выпуски</span><i class=\"tyk\">тык!</i>", "plate t1") +
     ссылка(ССЫЛКИ.bot, "<b>Чё за Навроди? " + робот("#eadfc8", 34, "думает") + "</b><span>что это? кто это? написать ✍️</span><i class=\"tyk\">клац!</i>", "plate t4") +
     (ССЫЛКИ.youtube ? ссылка(ССЫЛКИ.youtube, "<b>YouTube</b><span>пИИп-ец Подкаст, эфИИры</span><i class=\"tyk\">жми!</i>", "plate t2") : "") +
