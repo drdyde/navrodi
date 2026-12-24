@@ -60,6 +60,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;
 #goryachee{font-size:clamp(46px,14vw,70px);line-height:1;margin-top:2px;overflow-wrap:break-word}
 #zaika{white-space:pre-wrap}
 #hvost{white-space:pre-wrap}
+#slovo.grubo{color:#b5331a;border-bottom:3px dashed currentColor}
 #slovo.mat{display:inline-block;white-space:nowrap;animation:drozh .3s infinite}
 .ushlo #slovo.mat{color:#b5331a}
 #pip{display:none;background:var(--ink);color:var(--yellow);padding:.02em .28em 0;transform:rotate(-4deg);border-radius:4px}
