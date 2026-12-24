@@ -83,6 +83,14 @@ var ВК = (function () {
   // на телефоне ВК рисует свои кнопки «…» и «×» поверх игры справа вверху: опускаемся ниже
   function отступ(верх) { document.documentElement.style.setProperty("--vk", (моб ? 48 + (верх || 0) : 0) + "px"); }
 
+  // на компе ВК даёт рамку выше экрана, и кнопка ПИП уезжает вниз. Просим рамку ровно в видимую часть: минус шапка ВК и поля
+  var былРост = 0;
+  function рост(видно) {
+    if (где !== "desktop_web" || !видно) return;
+    var h = Math.max(500, Math.min(760, Math.round(видно - 66))); if (Math.abs(h - былРост) < 5) return; былРост = h;
+    послать("VKWebAppResizeWindow", { width: Math.max(630, Math.min(1000, window.innerWidth)), height: h }).catch(function () {});
+  }
+
   var я = { помню: помню, слоги: слоги, маска: маска, хэш: хэш, умеет: умеет, послать: послать, похвастаться: похвастаться, спит: null, проснулся: null };
   document.addEventListener("DOMContentLoaded", function () {
     отступ(0);
@@ -90,6 +98,7 @@ var ВК = (function () {
     vkBridge.subscribe(function (e) {
       var д = e.detail || {}, и = д.data && д.data.insets;
       if ((д.type === "VKWebAppUpdateInsets" || д.type === "VKWebAppUpdateConfig") && и) отступ(и.top);
+      if (д.type === "VKWebAppUpdateConfig" && д.data) рост(д.data.viewport_height);
       if (д.type === "VKWebAppViewHide" && я.спит) я.спит();
       if (д.type === "VKWebAppViewRestore" && я.проснулся) я.проснулся();
     });
