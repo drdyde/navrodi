@@ -91,9 +91,21 @@ var ВК = (function () {
     послать("VKWebAppResizeWindow", { width: Math.max(630, Math.min(1000, window.innerWidth)), height: h }).catch(function () {});
   }
 
+  // ВК не послушался или послушался не до конца: смотрим, сколько рамки видно на самом деле, и ужимаем игру целиком, чтобы кнопка ПИП была на экране
+  function влезть() {
+    if (где !== "desktop_web" || !window.IntersectionObserver) return;
+    var мерка = document.createElement("div"), шаги = []; for (var i = 0; i <= 200; i++) шаги.push(i / 200);
+    мерка.style.cssText = "position:fixed;inset:0;z-index:-9;pointer-events:none"; мерка.setAttribute("aria-hidden", "true"); document.body.appendChild(мерка);
+    new IntersectionObserver(function (с) {
+      var р = с[с.length - 1], видно = р.intersectionRect.height, всего = р.boundingClientRect.height; if (видно < 200 || !всего) return;
+      if (!былРост && видно < всего - 8) рост(видно + 66);                       // высоту окна ВК не сказал: просим по факту
+      document.getElementById("igra").style.zoom = видно < всего - 2 ? Math.max(0.6, видно / всего) : "";
+    }, { threshold: шаги }).observe(мерка);
+  }
+
   var я = { помню: помню, слоги: слоги, маска: маска, хэш: хэш, умеет: умеет, послать: послать, похвастаться: похвастаться, спит: null, проснулся: null };
   document.addEventListener("DOMContentLoaded", function () {
-    отступ(0);
+    отступ(0); влезть();
     if (!внутри) return запуск();
     vkBridge.subscribe(function (e) {
       var д = e.detail || {}, и = д.data && д.data.insets;
