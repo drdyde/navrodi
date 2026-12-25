@@ -91,6 +91,7 @@ h2{font-family:"Amatic SC",cursive;font-size:2.6rem;margin:44px 0 14px}
 .stul:hover{border-color:var(--orange)}
 .guest{background:var(--bg2);border-radius:10px;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
 .guest:nth-child(odd){transform:rotate(-1deg)} .guest:nth-child(even){transform:rotate(1deg)}
+.lico{display:block;flex:none;margin:-6px 0 0}
 .guest b{font-family:"Amatic SC",cursive;font-size:2rem;line-height:1}
 .guest span{color:var(--muted);font-size:.9rem}
 .guest small{font-size:.85rem;margin-top:4px}

@@ -26,9 +26,10 @@ var РАЗДЕЛЫ = [
 ];
 
 // Постоянные — завсегдатаи кухни (ИИ)
+// лицо = своя картинка вместо робота: igra/ИМЯ-rob.webp, а до 16 января igra/ИМЯ-ng.webp (Дед Мороз). Нет лица, рисуем робота
 var ГОСТИ = [
-  { имя: "Клавик", кто: "Claude", цвет: "#e8892f", заметка: "Ботан в очках. От мата краснеет, но терпит." },
-  { имя: "Генчик", кто: "Gemini", цвет: "#5a9e7f", заметка: "Зелёнкин. Оборзевший крокодил." },
+  { имя: "Клавик", кто: "Claude", цвет: "#e8892f", лицо: "klavik", заметка: "Ботан в очках. От мата краснеет, но терпит." },
+  { имя: "Генчик", кто: "Gemini", цвет: "#5a9e7f", лицо: "genchik", заметка: "Зелёнкин. Оборзевший крокодил." },
   { имя: "Жора",  кто: "GPT",    цвет: "#c4573a", заметка: "Скоро в эфире." },
   { имя: "Гриша", кто: "Grok",   цвет: "#eadfc8", заметка: "Скоро в эфире." }
 ];
@@ -94,6 +95,11 @@ function робот(цвет, px, лицо) {
     '<rect x="28" y="33" width="7" height="8" rx="2" fill="' + ink + '"/><rect x="54" y="33" width="7" height="8" rx="2" fill="' + ink + '"/>' +
     '<path d="M24 58 L56 58 M30 54 L30 62 M40 54 L40 62 M50 54 L50 62" stroke="' + ink + '" stroke-width="3" stroke-linecap="round"/></svg>';
 }
+function лицоГостя(г, px) {
+  if (!г.лицо) return робот(г.цвет || "#eadfc8", px);
+  var нг = new Date() < new Date(2027, 0, 16), п = Math.round(px * 1.4);   // та же дата, что в elka.js
+  return '<img class="lico" src="igra/' + г.лицо + (нг ? "-ng" : "-rob") + '.webp" width="' + п + '" height="' + п + '" alt="">';
+}
 function глаза(px) {
   var ink = "#1a1612";
   return '<svg class="eyes" viewBox="0 0 54 26" width="' + px + '" height="' + Math.round(px * 26 / 54) + '" aria-hidden="true">' +
@@ -150,7 +156,7 @@ function карточкаВыпуска(в) {
   if (в.текст) кнопки.push('<a class="mini" href="' + страницаВыпуска(в) + '">О чём трём</a>');
   var пипы = (в.пипы === "" || в.пипы === undefined) ? "?" : в.пипы;
   return '<article class="ep" style="--mood:' + (ЦВЕТ[в.настроение] || ЦВЕТ["весело"]) + '">' +
-    '<div class="ep-side">' + (г ? робот(г.цвет, 52) : '') + '<span class="ep-num">' + номер(в.номер) + '</span></div>' +
+    '<div class="ep-side">' + (г ? лицоГостя(г, 52) : '') + '<span class="ep-num">' + номер(в.номер) + '</span></div>' +
     '<div class="ep-body"><p class="ep-meta">' + (г ? 'Гость: ' + г.имя + ' (' + г.кто + ') · ' : '') + 'настроение: ' + в.настроение + (в.эфир ? ' · вышел: ' : ' · выйдет: ') + в.дата + '</p>' +
     '<h3>' + в.название + '</h3>' +
     бандит(в.пипы) +
@@ -190,7 +196,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var gosti = document.getElementById("gosti");
   if (gosti) {
     var карточка = function (г) {
-      var лицо = г.тип === "человек" ? человек(64) : робот(г.цвет || "#eadfc8", 64);
+      var лицо = г.тип === "человек" ? человек(64) : лицоГостя(г, 64);
       return '<div class="guest">' + лицо + '<b>' + г.имя + '</b><span>' + г.кто + (г.тип === "человек" ? " · человек" : "") + '</span><small>' + (г.заметка || "") + '</small></div>';
     };
     var стул = '<a class="guest stul" href="' + ССЫЛКИ.bot + '" target="_blank" rel="noopener">' + табурет(64) + '<b>Свободный стул</b><span>для тебя</span><small>Хочешь в эф<span class="ii">ИИ</span>р? Пиши.</small></a>';
