@@ -205,7 +205,7 @@ document.addEventListener("DOMContentLoaded", function () {
     '<div class="banner">' +
       '<div class="b-top"><span class="b-name">НАВРОДИ</span><span class="stamp">АХ…ИГЕННО</span></div>' +
       '<div class="boards"><span class="board b1">ХУЛИ…</span><span class="board b2">ГАН…</span><span class="board b3">СКИЙ</span></div>' +
-      '<div class="b-tag"><span class="pod">подЪ…каст с</span> <span class="ii">И<span class="d">-</span>И</span> ' + робот("#eadfc8", 64, "подмиг") + '</div>' +
+      '<img class="neformat" src="neformat.webp" width="840" height="389" alt="Первый неформатный подкаст с ИИ">' +
     '</div>' +
     '<img class="hero-avatar" src="avatar.jpg" alt="Навроди ржёт в наушниках, изо рта вылетает запиканный мат" width="300" height="300">' +
     '<p class="hero-text"><span>Трём за столом с искусственным интеллектом.</span>' +

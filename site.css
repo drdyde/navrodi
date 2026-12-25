@@ -51,6 +51,8 @@ h2{font-family:"Amatic SC",cursive;font-size:2.6rem;margin:44px 0 14px}
   clip-path:polygon(2% 3%,45% 0,96% 4%,99% 22%,95% 41%,100% 60%,96% 80%,98% 100%,50% 97%,0 100%,3% 84%,0 66%,5% 48%,1% 30%,4% 15%)}
 .b-tag{font-size:clamp(2rem,7vw,3.2rem);line-height:1;margin-top:clamp(40px,8vw,70px);display:flex;align-items:center;gap:10px}
 .b-tag .pod{font-size:.78em}
+.neformat{display:block;width:min(400px,86%);height:auto;margin-top:-62px}
+@media(max-width:699px){.neformat{margin-top:6px}}
 .hero-avatar{display:block;width:min(300px,70vw);height:auto;margin:34px auto 0;border-radius:50%}
 .hero-text{max-width:520px;margin:18px auto 0;color:var(--cream);line-height:1.35}
 .hero-text>span{display:block;font-size:clamp(.8rem,3.65vw,1.02rem);white-space:nowrap}
