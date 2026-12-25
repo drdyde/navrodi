@@ -157,6 +157,13 @@ function страницаВыпуска(в) { return "vypusk-" + ("00" + в.но
 function номер(n) { return "#" + ("00" + n).slice(-3); }
 function гостьПо(имя) { for (var i = 0; i < ГОСТИ.length; i++) if (ГОСТИ[i].имя === имя) return ГОСТИ[i]; return null; }
 
+// заголовок пляшущими цветными буквами
+function пляс(текст) {
+  var н = 0;
+  return '<h3 class="g-h plyas" aria-label="' + текст + '">' + текст.split(" ").map(function (с) {
+    return '<span aria-hidden="true">' + с.split("").map(function (б) { return '<i style="--n:' + (н++) + '">' + б + '</i>'; }).join("") + '</span>';
+  }).join(" ") + '</h3>';
+}
 // квадратики «Свежее» на главной: последний эфир, последний шортс, эфир перед ним
 function плитки() {
   var ш = ВЫПУСКИ.filter(function (в) { return в.шортс; })[0], т = [];
@@ -222,7 +229,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var стул = '<a class="guest stul" href="' + ССЫЛКИ.bot + '" target="_blank" rel="noopener">' + табурет(64) + '<b>Свободный стул</b><span>для тебя</span><small>Хочешь в эф<span class="ii">ИИ</span>р? Пиши.</small></a>';
     gosti.innerHTML = '<h3 class="g-h">Постоянные</h3><div class="g-row">' + ГОСТИ.map(карточка).join("") + '</div>' +
       (ГОСТИ_ЭФИРА.length ? '<h3 class="g-h">Гости</h3><div class="g-row">' + ГОСТИ_ЭФИРА.map(карточка).join("") + '</div>' : '') +
-      '<h3 class="g-h">Свежее и свободный стул</h3><div class="g-row sv-ryad">' + плитки() + стул + '</div>';
+      пляс("Свежие выпуски и свободный стул") + '<div class="g-row sv-ryad">' + плитки() + стул + '</div>';
   }
 
   var spisok = document.getElementById("vypuski");
