@@ -223,13 +223,14 @@ document.addEventListener("DOMContentLoaded", function () {
   var gosti = document.getElementById("gosti");
   if (gosti) {
     var карточка = function (г) {
-      var лицо = г.тип === "человек" ? человек(64) : лицоГостя(г, 64);
+      var лицо = г.тип === "человек" ? человек(44) : лицоГостя(г, г.лицо ? 38 : 46);
       return '<div class="guest">' + лицо + '<b>' + г.имя + '</b><span>' + г.кто + (г.тип === "человек" ? " · человек" : "") + '</span><small>' + (г.заметка || "") + '</small></div>';
     };
     var стул = '<a class="guest stul" href="' + ССЫЛКИ.bot + '" target="_blank" rel="noopener">' + табурет(64) + '<b>Свободный стул</b><span>для тебя</span><small>Хочешь в эф<span class="ii">ИИ</span>р? Пиши.</small></a>';
-    gosti.innerHTML = '<h3 class="g-h">Постоянные</h3><div class="g-row">' + ГОСТИ.map(карточка).join("") + '</div>' +
-      (ГОСТИ_ЭФИРА.length ? '<h3 class="g-h">Гости</h3><div class="g-row">' + ГОСТИ_ЭФИРА.map(карточка).join("") + '</div>' : '') +
-      пляс("Свежие выпуски и свободный стул") + '<div class="g-row sv-ryad">' + плитки() + стул + '</div>';
+    // сверху то, на что жмут, ниже гости: маленькие, плоские, на кнопки не похожи
+    gosti.innerHTML = пляс("Свежие выпуски и свободный стул") + '<div class="g-row sv-ryad">' + плитки() + стул + '</div>' +
+      '<p class="sv-vse"><a href="vypuski.html">Все выпуски</a> · <a href="anekdoty.html">Анекдоты из эфира</a></p>' +
+      '<h3 class="g-h">Гости эфира</h3><div class="g-row g-malo">' + ГОСТИ.concat(ГОСТИ_ЭФИРА).map(карточка).join("") + '</div>';
   }
 
   var spisok = document.getElementById("vypuski");

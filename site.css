@@ -98,6 +98,15 @@ h2{font-family:"Amatic SC",cursive;font-size:2.6rem;margin:44px 0 14px}
 .guest span{color:#6b604f;font-size:.9rem}.guest.stul span{color:#4a3a10}.guest .ii{color:var(--brick)}
 .guest small{font-size:.85rem;margin-top:4px}
 
+/* гости: маленькие и плоские, не кнопки */
+.g-malo{gap:10px 14px}
+.g-malo .guest{display:grid;grid-template-columns:auto 1fr;column-gap:9px;align-content:center;align-items:center;justify-items:start;text-align:left;min-height:126px;padding:9px 10px;transform:none;background:var(--bg2);color:var(--cream);box-shadow:none;cursor:default}
+.g-malo .guest>:first-child{grid-row:1/3}
+.g-malo .lico{margin:0}
+.g-malo .guest b{font-size:1.7rem;align-self:end}
+.g-malo .guest span{color:var(--muted);font-size:.8rem;line-height:1.2;align-self:start}
+.g-malo .guest small{grid-column:1/-1;font-size:.78rem;line-height:1.35;color:#cfc3ab}
+.sv-vse{margin:18px 0 0;text-align:center}
 /* пляшущий заголовок */
 .g-h.plyas{font-size:clamp(2.35rem,7vw,3.1rem);line-height:1.12;margin:34px 0 16px;text-align:center}
 .plyas span{display:inline-block;white-space:nowrap;margin:0 .1em}
