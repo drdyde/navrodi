@@ -45,6 +45,8 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;
 #portret{flex:none;width:clamp(80px,15dvh,112px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#2a2019;border:4px solid var(--ink);box-shadow:0 0 0 3px var(--cvet,var(--orange));display:grid;place-items:center}
 #portret img{width:100%;height:100%;object-fit:cover;display:block}
 #portret svg{width:78%;height:78%}
+img.lico{object-fit:contain!important}#portret img.lico{width:88%;height:88%}
+#portret[data-kto="Клавик"]~.ng-shapka,#portret[data-kto="Генчик"]~.ng-shapka{display:none}
 .ryadom{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 #imya{font-size:26px;padding:3px 22px 2px;transform:rotate(-2deg);background-color:var(--cvet,var(--orange))}
 #otvet{height:58px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
