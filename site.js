@@ -19,7 +19,8 @@ var ССЫЛКИ = {
 var РАЗДЕЛЫ = [
   { id: "glavnaya",     имя: 'эф<span class="ii">ИИ</span>р', робот: true, путь: "./" },
   { id: "igra",         имя: "Запикай базар! 🧩", путь: "igra/" },
-  { id: "vypuski",      имя: "Нахули… ганили",    путь: "vypuski.html" },
+  { id: "music",        имя: "Мьюзик 🎧", путь: "music.html" },
+  { id: "vypuski",      имя: "Нахули… ганили 🎙️",    путь: "vypuski.html" },
   { id: "blagodarnosti",имя: "Бляя… годарности 🐖", путь: "blagodarnosti.html" },
   { id: "kto",          имя: "Об нас…👀",          путь: "kto.html" }
   // Песни спрятаны до лучших времён. Вернуть: { id: "pesni", имя: "Песни", путь: "pesni.html" },
@@ -71,7 +72,27 @@ var ПЕСНИ = [
   { название: "Don't Worry, Be Happy", заметка: "Своя переделка под укулеле. Готовится.", настроение: "весело", ссылка: "" }
 ];
 
+// Навроди Мьюзик (music.html), пишем по-русски, через мягкий знак. Новый релиз = новая запись СВЕРХУ. Звук и картинки лежат в папке muzyka/
+// В звук кладём только ОТРЫВКИ, целые треки сюда не заливать. Мат только под свистком.
+// магазины: вышел релиз, вписать сюда { имя: "Spotify", ссылка: "https://…" }, кнопки встанут вместо «скоро»
+var МУЗЫКА = [
+  { название: "Чик-чикаа", обложка: "muzyka/chik-oblozhka.webp", ролик: "muzyka/chik-rolik.mp4", кадр: "muzyka/chik-kadr.webp",
+    фраза: "Мужик искал любимую у Гугла и тиктокеров. И вот что вышло.",
+    вопрос: "Что он сказал?", ответ: "Он сказал: «Фьюить!» А ты что подумал? 😉",
+    // образец = что стоит в белой плашке на главной. Вышло другое, вписать другое (особо = ломаными буквами, можно "")
+    образец: { трек: "Чик-чикаа", версия: "Поц версия 😎", особо: "Хулиганская" },
+    версии: [
+      { имя: "Нежная", заметка: "для тех, кто ещё верит", цвет: "#5a9e7f", звук: "muzyka/chik-nezhnaya.mp3", длина: 37 },
+      { имя: "Поц версия", заметка: "для тех, кто уже проверил", цвет: "#e8892f", звук: "muzyka/chik-poc.mp3", длина: 34 },
+      { имя: "Поц версия, хулиганская", заметка: "со свистком, там бабушка слушает", цвет: "#c4573a", звук: "muzyka/chik-huligan.mp3", длина: 25 }
+    ],
+    магазины: [] }
+];
+
 /* ======= ниже — механика, трогать не нужно ======= */
+
+// до 16 января фон снежный, с буграми и ёлками, потом просто светлый (та же дата, что в elka.js)
+if (new Date() < new Date(2027, 0, 16)) document.documentElement.classList.add("zima");
 
 var ЦВЕТ = { "весело": "#e8892f", "никак": "#5a9e7f", "грустно": "#c4573a" };
 
@@ -190,22 +211,29 @@ function карточкаВыпуска(в) {
     '<div class="ep-links">' + кнопки.join("") + '</div></div></article>';
 }
 
+// белая плашка на главной: зовёт в Навроди Мьюзик, внизу один трек для примера
+function плашкаМузыки(р) {
+  var о = р.образец;
+  return '<a class="zov" href="music.html"><img src="' + р.обложка + '" alt="" width="62" height="62"><span class="z-im"><b>Навроди Мьюзик</b><small>Свежие треки здесь</small></span><i class="z-pusk" aria-hidden="true">▶</i>' +
+    '<span class="z-trek"><span class="z-t">' + о.трек + '</span><span class="z-v">' + о.версия + '</span>' +
+    (о.особо ? '<span class="z-o" role="img" aria-label="' + о.особо + '">' + о.особо.split("").map(function (б) { return '<i aria-hidden="true">' + б + '</i>'; }).join("") + '</span>' : '') + '</span></a>';
+}
 document.addEventListener("DOMContentLoaded", function () {
   var page = document.body.getAttribute("data-page");
 
   var шапка = document.getElementById("shapka");
   if (шапка) шапка.innerHTML =
-    '<a class="home" href="./"><img src="avatar.jpg" alt="Навроди" width="52" height="52"><span>НАВРОДИ</span></a>' +
+    '<a class="home" href="./"><img src="avatar.jpg" alt="Навроди" width="52" height="52"></a>' +
     '<nav aria-label="Разделы">' + РАЗДЕЛЫ.map(function (р) {
       return '<a href="' + р.путь + '"' + (р.id === page ? ' aria-current="page"' : '') + '>' + р.имя + (р.робот ? ' ' + робот("#eadfc8", 24) : '') + '</a>';
     }).join("") + '</nav>';
 
   var hero = document.getElementById("hero");
-  if (hero) hero.innerHTML =
+  if (hero) hero.innerHTML = (МУЗЫКА[0] ? плашкаМузыки(МУЗЫКА[0]) : '') +
     '<div class="banner">' +
-      '<div class="b-top"><span class="b-name">НАВРОДИ</span><span class="stamp">АХ…ИГЕННО</span></div>' +
+      '<div class="b-top"><span class="stamp">АХ…ИГЕННО</span></div>' +
       '<div class="boards"><span class="board b1">ХУЛИ…</span><span class="board b2">ГАН…</span><span class="board b3">СКИЙ</span></div>' +
-      '<img class="neformat" src="neformat.webp" width="840" height="389" alt="Первый неформатный подкаст с ИИ">' +
+      '<img class="neformat" src="neformat-svet.webp" width="1100" height="542" alt="Первый неформатный подкаст с ИИ">' +
     '</div>' +
     '<img class="hero-avatar" src="avatar.jpg" alt="Навроди ржёт в наушниках, изо рта вылетает запиканный мат" width="300" height="300">' +
     '<p class="hero-text"><span>Трём за столом с искусственным интеллектом.</span>' +
@@ -244,6 +272,45 @@ document.addEventListener("DOMContentLoaded", function () {
     return '<article class="ep" style="--mood:' + (ЦВЕТ[п.настроение] || ЦВЕТ["весело"]) + '"><div class="ep-side"><span class="ep-num">♪</span></div><div class="ep-body"><h3>' + п.название + '</h3><p class="ep-meta">' + п.заметка + '</p>' +
       (п.ссылка ? '<div class="ep-links">' + ссылка(п.ссылка, "Слушать", "mini tg") + '</div>' : '') + '</div></article>';
   }).join("");
+
+  var музыка = document.getElementById("muzyka");
+  if (музыка) {
+    музыка.innerHTML = '<h1>Навроди Мьюзик</h1>' + МУЗЫКА.map(function (р) {
+      return '<section class="reliz"><p class="r-fraza">' + р.фраза + '</p><div class="r-ryad">' +
+        '<video class="r-rolik" src="' + р.ролик + '" poster="' + р.кадр + '" width="720" height="1280" controls playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture aria-label="Ролик «' + р.название + '»"></video>' +
+        '<div class="r-telo"><div class="r-shapka"><img src="' + р.обложка + '" width="112" height="112" alt="Обложка: ' + р.название + ', Сергей Навроди"><div><h2>' + р.название + '</h2><p>Сергей Навроди</p></div></div>' +
+        (р.вопрос ? '<details class="r-otvet"><summary>' + р.вопрос + '</summary><p>' + р.ответ + '</p></details>' : '') +
+        '<h3 class="r-h">Послушать отрывки</h3>' + р.версии.map(function (в) {
+          return '<button type="button" class="trek" style="--mood:' + в.цвет + '" data-zvuk="' + в.звук + '" aria-pressed="false" aria-label="Слушать: ' + в.имя + '"><i class="t-pusk" aria-hidden="true"></i><span class="t-imya"><b>' + в.имя + '</b><small>' + в.заметка + '</small></span><span class="t-vremya">0:' + ("0" + в.длина).slice(-2) + '</span><span class="t-hod" aria-hidden="true"></span></button>';
+        }).join("") +
+        (р.магазины.length ? '<h3 class="r-h">Целиком</h3><div class="knop-ryad">' + р.магазины.map(function (м) { return ссылка(м.ссылка, м.имя, "mini tg"); }).join("") + '</div>'
+          : '<p class="r-skoro"><b>Целиком скоро в магазинах.</b> Песня уже на проверке. Выйдет, и кнопки встанут прямо сюда.</p>') +
+        '</div></div></section>';
+    }).join("") +
+      '<h3 class="g-h">Песню послушал? А мы тут ещё и трём</h3><div class="g-row sv-ryad">' + плитки() + '</div>' +
+      '<div class="r-dalshe">' + ссылка(ССЫЛКИ.telegram, "<b>" + самолётик(34) + "Телеграм</b><span>новые песни и выпуски</span><i class=\"tyk\">тык!</i>", "plate t1") + '</div>';
+    // играет что-то одно: либо отрывок, либо ролик
+    var звук = new Audio(), сейчас = null, ролики = [].slice.call(музыка.querySelectorAll("video"));
+    звук.preload = "none";
+    var вид = function () {
+      [].forEach.call(музыка.querySelectorAll(".trek"), function (к) { var да = к === сейчас && !звук.paused; к.classList.toggle("igraet", да); к.setAttribute("aria-pressed", да); });
+    };
+    [].forEach.call(музыка.querySelectorAll(".trek"), function (к) {
+      к.addEventListener("click", function () {
+        if (к === сейчас && !звук.paused) { звук.pause(); return; }
+        ролики.forEach(function (в) { в.pause(); });
+        if (к !== сейчас) { if (сейчас) сейчас.style.removeProperty("--hod"); сейчас = к; звук.src = к.getAttribute("data-zvuk"); }
+        var п = звук.play(); if (п && п.catch) п.catch(вид);
+      });
+    });
+    звук.addEventListener("play", вид); звук.addEventListener("pause", вид);
+    звук.addEventListener("timeupdate", function () { if (сейчас && звук.duration) сейчас.style.setProperty("--hod", звук.currentTime / звук.duration); });
+    звук.addEventListener("ended", function () { if (сейчас) сейчас.style.removeProperty("--hod"); вид(); });
+    ролики.forEach(function (в) {
+      в.addEventListener("play", function () { звук.pause(); ролики.forEach(function (д) { if (д !== в) д.pause(); }); });
+      в.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    });
+  }
 
   var kop = document.getElementById("kopilka");
   if (kop) kop.innerHTML = ссылка(ССЫЛКИ.kopilka, "<b>Бросить в копилку 🪙</b><i class=\"tyk\">дзынь!</i><span>" + (ССЫЛКИ.kopilka ? "спасибо, родной" : "копилка скоро откроется") + "</span>", "plate t1");
