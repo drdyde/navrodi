@@ -18,7 +18,9 @@ var ИГРА = {
 var КТО = {
   "Серёга": { цвет: "#f2b01e", картинка: "serega.jpg", темп: 1,    букв: 20, голос: [118, "sawtooth", 700] },
   "Клавик": { цвет: "#e8892f", картинка: "klavik", рисован: true, темп: 1.08, букв: 16, голос: [205, "triangle", 1100] },
-  "Генчик": { цвет: "#5a9e7f", картинка: "genchik", рисован: true, темп: 0.88, букв: 27, голос: [285, "square", 1500] }
+  "Генчик": { цвет: "#5a9e7f", картинка: "genchik", рисован: true, темп: 0.88, букв: 27, голос: [285, "square", 1500] },
+  // Михалыч живёт только в своей передаче, в чужие эфиры не заходит. В меню и в конце он лыбится
+  "Михалыч": { цвет: "#e8892f", картинка: "mihalych.webp", хитрый: "mihalych-hitryj.webp", сдал: "mihalych-sdal.webp", свой: true, темп: 1, букв: 20, голос: [96, "sawtooth", 620] }
 };
 var МАТ = ["#@%", "@#*", "*@#", "%#@"];
 
@@ -168,7 +170,7 @@ function разобрать() {
   var s, из = И.байка;
   if (из) s = И.строки[И.строка]; else { if (!И.колода.length) И.колода = мешать(НАРОД.concat(ПЕРЕКУР, ЧУЖИЕ.map(function (x) { return x.ф; }))); s = И.колода.pop(); }
   if (из && !из.банк) { var р = роль(s, из); return Object.assign(строка(р.т), { кто: р.кто, имя: р.имя }); }
-  var гости = Object.keys(КТО).filter(function (k) { return k !== И.прошлыйГость; }); И.прошлыйГость = случ(гости);
+  var гости = Object.keys(КТО).filter(function (k) { return k !== И.прошлыйГость && !КТО[k].свой; }); И.прошлыйГость = случ(гости);
   return Object.assign(строка(s), { кто: И.прошлыйГость });
 }
 // какой анекдот травим: сперва те, что ещё не слышал. Не дослушал, травим его же
@@ -291,7 +293,7 @@ function рисоватьГостя() {
   if (ф.видно) { эл("zaika").textContent = "…" + (ф.ок || ""); эл("hvost").textContent = " " + ф.видно; эл("hvost").className = "zhdet"; }   // фраза видна целиком, слово пока прочерк
 }
 // Клавик и Генчик до 16 января Деды Морозы, потом обычные сами (та же дата, что в elka.js)
-function портрет(кто) { var к = КТО[кто]; return '<img alt=""' + (к.рисован ? ' class="lico"' : '') + ' src="' + к.картинка + (к.рисован ? (new Date() < new Date(2027, 0, 16) ? "-ng" : "-rob") + ".webp" : "") + '">'; }
+function портрет(кто, меню) { var к = КТО[кто]; if (меню && к.хитрый) return '<img alt="" src="' + к.хитрый + '">'; return '<img alt=""' + (к.рисован ? ' class="lico"' : '') + ' src="' + к.картинка + (к.рисован ? (new Date() < new Date(2027, 0, 16) ? "-ng" : "-rob") + ".webp" : "") + '">'; }
 function рот() { эл("portret").style.transform = "rotate(" + (Math.random() * 8 - 4) + "deg) scale(" + (1 + Math.random() * 0.07) + ")"; }
 
 // разгадка: показываем, что это было на самом деле
@@ -432,7 +434,7 @@ function программа() {
   var спис = эл("spisok"); спис.innerHTML = "";
   var ряд = function (кто, имя, низ, что, знак) {
     var b = document.createElement("button"); b.type = "button"; b.className = "ryad" + (что === null ? " zamok" : ""); b.disabled = что === null;
-    b.innerHTML = '<span class="mini">' + (кто ? портрет(кто) : "?") + '</span><span class="tekst"><b></b><small></small></span><span class="znachok"></span>';
+    b.innerHTML = '<span class="mini">' + (кто ? портрет(кто, true) : "?") + '</span><span class="tekst"><b></b><small></small></span><span class="znachok"></span>';
     b.querySelector("b").textContent = имя; b.querySelector("small").textContent = низ; b.querySelector(".znachok").innerHTML = знак;
     if (что !== null) b.addEventListener("click", function () { начать(что); });
     спис.appendChild(b);
@@ -584,7 +586,7 @@ function конец() {
   сохранить();
   var повышен = ступень(К.всего) > ступень(было), хорошо = дошёл || новыйРекорд;
   И.звание = КАРЬЕРА[ступень(К.всего)][1]; И.хорошо = хорошо;
-  эл("rozha").src = хорошо ? "ehid.webp" : "rugan.webp";
+  эл("rozha").src = !хорошо ? "rugan.webp" : И.байка && И.байка.прораб ? КТО["Михалыч"].сдал : "ehid.webp";
   эл("kak").textContent = дошёл ? "Базар запикан!" : новыйРекорд ? "Новый рекорд: " + И.пипов : И.байка ? "Эфир прервали!" : "Вывели из студии";
   эл("listok").className = дошёл ? "" : "rvan"; эл("listok").hidden = !И.байка;
   эл("listok").textContent = дошёл ? (И.байка.банк ? мудрость(И.байка.банк) : ш ? "«" + ш.имя + "». Услышал " + (АНЕКДОТЫ.length - неслышал().length) + " из " + АНЕКДОТЫ.length : И.байка.финал) : И.байка ? (И.байка.банк ? "Народ требует продолжения!" : случ(СОРВАЛ)) : "";
