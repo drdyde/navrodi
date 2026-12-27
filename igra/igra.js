@@ -443,6 +443,7 @@ function программа() {
     ряд(от ? б.кто : null, от ? б.имя : б.кто + " расскажет…", !от ? "Сначала пройди «" + БАЙКИ[i - 1].имя + "»" : р === 2 ? "Без ошибок!" : р ? "Дослушал. Попробуй без ошибок" : б.низ || "Ещё не слышал", от ? i : null, от ? (р ? свисток(р === 2) : '<i class="idi">▶</i>') : ЗАМОК);
   });
   ряд(К.байки[БАЙКИ[0].id] ? "Серёга" : null, "Свободный эфир", К.байки[БАЙКИ[0].id] ? "Все болтают вперемешку. Рекорд " + К.рекорд : "Откроется после первого эфира", К.байки[БАЙКИ[0].id] ? "свободный" : null, К.байки[БАЙКИ[0].id] ? '<i class="idi">▶</i>' : ЗАМОК);
+  if (!помню("lenta") && !эл("lenta") && БАЙКИ.some(function (б) { return б.прораб && (!б.тайно || тайное); })) лента();
   СКОРО.forEach(function (s) { if (!тайное) ряд(null, s.split(". ")[0], s.split(". ")[1], null, ЗАМОК); });
   рисоватьСтупень("stupen", К.всего);
   рисоватьКостёр("k-kostru");
@@ -609,8 +610,23 @@ function хвастаться() {
   if (navigator.share) navigator.share({ text: т }).catch(function (e) { if (e.name !== "AbortError") копия(); }); else копия();
 }
 
+/* ---------- открытие проекта: красная ленточка. Один раз каждому, по ссылке #mihalych всегда ---------- */
+function лента() {
+  var э = document.createElement("section"); э.id = "lenta"; э.setAttribute("role", "dialog"); э.setAttribute("aria-label", "Открытие проекта Прораб Михалыч");
+  э.innerHTML = '<div class="l-shit"><p>Открывается проект</p><h2>Прораб Михалыч</h2><small>По просьбе Остапа из Одессы</small></div><div class="l-scena"><img src="mihalych-sdal.webp" alt=""><i class="l-l"></i><i class="l-p"></i><b class="l-bant"></b></div><button type="button" class="doska knop k1">✂ Режь ленточку!</button>';
+  эл("igra").appendChild(э); var кн = э.querySelector("button"), резали = false; кн.focus({ preventScroll: true });
+  function резать() {
+    if (резали) return; резали = true; звукВкл(); э.classList.add("rezano"); помню("lenta", "1");
+    звуки.щёлк(); if (!хохмить("выиграл")) звуки.чуйка();
+    for (var i = 0; i < 46; i++) { var к = document.createElement("u"); к.style.cssText = "left:" + Math.random() * 100 + "%;background:" + случ(["#f2b01e", "#5a9e7f", "#e8892f", "#eadfc8"]) + ";animation-delay:" + Math.random() * 0.9 + "s"; э.appendChild(к); }
+    э.querySelector("p").textContent = "Проект открыт!"; кн.textContent = "▶ Заходи!";
+    setTimeout(function () { кн.addEventListener("click", function () { э.remove(); начать(БАЙКИ.findIndex(function (б) { return б.прораб; })); }); }, 500);
+  }
+  кн.addEventListener("click", резать); э.querySelector(".l-scena").addEventListener("click", резать);
+}
+
 /* ---------- кнопки ---------- */
-эл("pusk").addEventListener("click", function () { if (АНЕКДОТЫ.some(function (а) { return "#" + а.id === location.hash; })) return начать(БАЙКИ.findIndex(function (б) { return б.анекдоты; })); if (location.hash === "#mihalych") return начать(БАЙКИ.findIndex(function (б) { return б.прораб; })); звукВкл(); if (К.всего || К.байки[БАЙКИ[0].id]) программа(); else начать(0); });
+эл("pusk").addEventListener("click", function () { if (АНЕКДОТЫ.some(function (а) { return "#" + а.id === location.hash; })) return начать(БАЙКИ.findIndex(function (б) { return б.анекдоты; })); if (location.hash === "#mihalych") return лента(); звукВкл(); if (К.всего || К.байки[БАЙКИ[0].id]) программа(); else начать(0); });
 эл("dalshe").addEventListener("click", function () { начать(И.дальше); });
 эл("k-programme").addEventListener("click", программа);
 // посреди эфира: «Меню» бросает эфир и уводит в меню игры, анекдот потом начнётся с того же. Пауза останавливает всё
