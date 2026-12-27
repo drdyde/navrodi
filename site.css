@@ -283,3 +283,5 @@ body .ng-sneg b{color:#cf6410}
 @media(max-width:699px){.neformat{margin-top:-38px;width:min(360px,88%)}}
 .hero-avatar{margin-top:14px}
 @media(min-width:700px){.boards{height:206px}.b2{top:33%}.b3{top:64%}}
+.r-cel{margin:0;font-size:.95rem;line-height:1.45}
+.r-cel+.knop-ryad{margin:10px 0 4px}

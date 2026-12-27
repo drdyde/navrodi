@@ -86,6 +86,8 @@ var МУЗЫКА = [
       { имя: "Поц версия", заметка: "для тех, кто уже проверил", цвет: "#e8892f", звук: "muzyka/chik-poc.mp3", длина: 34 },
       { имя: "Поц версия, хулиганская", заметка: "со свистком, там бабушка слушает", цвет: "#c4573a", звук: "muzyka/chik-huligan.mp3", длина: 25 }
     ],
+    // целиком = ролик на YouTube, где трек звучит от начала до конца (можно убрать)
+    целиком: { версия: "Поц версия, хулиганская", заметка: "Эфир отменили, а трек поставили. Мат под свистком.", ссылка: "https://www.youtube.com/watch?v=GDLqeIA_Mxg" },
     магазины: [] }
 ];
 
@@ -283,7 +285,8 @@ document.addEventListener("DOMContentLoaded", function () {
         '<h3 class="r-h">Послушать отрывки</h3>' + р.версии.map(function (в) {
           return '<button type="button" class="trek" style="--mood:' + в.цвет + '" data-zvuk="' + в.звук + '" aria-pressed="false" aria-label="Слушать: ' + в.имя + '"><i class="t-pusk" aria-hidden="true"></i><span class="t-imya"><b>' + в.имя + '</b><small>' + в.заметка + '</small></span><span class="t-vremya">0:' + ("0" + в.длина).slice(-2) + '</span><span class="t-hod" aria-hidden="true"></span></button>';
         }).join("") +
-        (р.магазины.length ? '<h3 class="r-h">Целиком</h3><div class="knop-ryad">' + р.магазины.map(function (м) { return ссылка(м.ссылка, м.имя, "mini tg"); }).join("") + '</div>'
+        (р.целиком ? '<h3 class="r-h">Целиком, ' + р.целиком.версия + '</h3><p class="r-cel">' + р.целиком.заметка + '</p><div class="knop-ryad">' + ссылка(р.целиком.ссылка, "Слушать на YouTube", "mini tg") + '</div>' : '') +
+        (р.магазины.length ? '<h3 class="r-h">Целиком в магазинах</h3><div class="knop-ryad">' + р.магазины.map(function (м) { return ссылка(м.ссылка, м.имя, "mini tg"); }).join("") + '</div>'
           : '<p class="r-skoro"><b>Целиком скоро в магазинах.</b> Песня уже на проверке. Выйдет, и кнопки встанут прямо сюда.</p>') +
         '</div></div></section>';
     }).join("") +
