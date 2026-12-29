@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://navrodi.com/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://navrodi.com/vypuski.html</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://navrodi.com/music.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://navrodi.com/music.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://navrodi.com/kto.html</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://navrodi.com/blagodarnosti.html</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://navrodi.com/igra/</loc><lastmod>2026-12-24</lastmod></url>
@@ -10,4 +10,6 @@
 <url><loc>https://navrodi.com/vypusk-002.html</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://navrodi.com/vypusk-001.html</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://navrodi.com/anekdoty.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://navrodi.com/bugi.html</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://navrodi.com/chik.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
