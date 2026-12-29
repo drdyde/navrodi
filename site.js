@@ -78,6 +78,21 @@ var ПЕСНИ = [
 // длина в секундах. ролик можно не писать, тогда слева встанет большая обложка. стихи = куплеты, строчки через |
 // магазины: вышел релиз, вписать сюда { имя: "Spotify", ссылка: "https://…" }, кнопки встанут вместо «скоро»
 var МУЗЫКА = [
+  // праздник: true = песня стоит наверху под шапкой «Под Новый год», а с 16 января сама съезжает вниз списка
+  { id: "parad", праздник: true, страница: "parad.html", артист: "Navrodi Music", название: "Ла-ла-ла парад", обложка: "muzyka/parad-oblozhka.webp",
+    образец: { трек: "Ла-ла-ла парад", версия: "под Новый год 🎄", особо: "" },
+    про: "Новогодняя музыка для настроения: бубенцы, пианино, а хор тянет «ла-ла-ла». Слов нет, подпевать может любой. Под ёлку, под оливье и под утро первого января.",
+    версии: [ { имя: "", заметка: "", цвет: "#2f8f5b", звук: "muzyka/parad.mp3", длина: 169 } ],
+    стихи: [], магазины: [] },
+  { id: "rock-sosedka", праздник: true, страница: "rock-sosedka.html", артист: "Navrodi Music", название: "Рок-н-ролл с соседкой", обложка: "muzyka/rock-sosedka-oblozhka.webp",
+    образец: { трек: "Рок-н-ролл с соседкой", версия: "под Новый год 🎄", особо: "" },
+    про: "Новогодний рок-н-ролл, чтобы плясать у ёлки: пианино, хлопки и бубенцы. Пришёл мужик домой, а игрушки уже отжигают на столе. Поётся по-английски, пляшется по-нашему.",
+    версии: [ { имя: "", заметка: "", цвет: "#d23a22", звук: "muzyka/rock-sosedka.mp3", длина: 166 } ],
+    стихи: ["Long day's over, I kick the door|Lights on, baby, hit the floor|Little army on the table top|Wind 'em up and they never stop", "Come on, dance with me (dance with me!)|Come on, move with me (move with me!)",
+      "Toy town boogie, spinning round|Plastic heroes shake the ground|Hey hey, don't you stop|Dance all night on the table top", "Red car rolling, duckies in line|Mirror ball and everything's fine|Grown man grooving with a teddy bear|Boogie wonder, nobody cares",
+      "Come on, dance with me (dance with me!)|Come on, move with me (move with me!)", "Toy town boogie, spinning round|Plastic heroes shake the ground|Hey hey, don't you stop|Dance all night on the table top",
+      "Na na na, na na na, everybody now|Na na na, na na na, show me how|Clap your hands (clap your hands!)|Stomp your feet (stomp your feet!)", "Toy town boogie, spinning round|Plastic heroes shake the ground|Hey hey, don't you stop|Dance all night on the table top"],
+    магазины: [] },
   { id: "bugi", страница: "bugi.html", артист: "Navrodi Music", название: "Буги-вуги раз, три, два", обложка: "muzyka/bugi-oblozhka.webp",
     образец: { трек: "Буги-вуги", версия: "раз, три, два 🕺", особо: "" },
     версии: [
@@ -103,6 +118,9 @@ var МУЗЫКА = [
       "Йоу. Чик, чик-чикааа...", "Я спросил у Яндекса|Я спросил у Гугола|Я спросил Ютуберов...", "Sad no glad|Чик, чик-чикаа...|Sad no glad|Чик, чик-чикаа......"],
     магазины: [] }
 ];
+
+var ПРАЗДНИК = new Date() < new Date(2027, 0, 16);   // как и ёлка в elka.js
+if (!ПРАЗДНИК) МУЗЫКА = МУЗЫКА.filter(function (р) { return !р.праздник; }).concat(МУЗЫКА.filter(function (р) { return р.праздник; }));
 
 // Было-стало: образцы нашей обработки, внизу Мьюзика. Оба куска одной длины и из одного места, кнопки переключают на ходу
 var БЫЛО_СТАЛО = [
@@ -307,14 +325,16 @@ document.addEventListener("DOMContentLoaded", function () {
     };
     var кинуть = function (р) { return '<button type="button" class="mini tg r-podel" data-adres="' + р.страница + '" data-imya="' + р.название + '">Кинуть другу</button>'; };
     var магазины = function (р) { return р.магазины.map(function (м) { return ссылка(м.ссылка, м.имя, "mini"); }).join(""); };
-    музыка.innerHTML = (одна ? '<p class="r-nazad"><a href="music.html">← Все песни</a></p>' : '<h1>Навроди Мьюзик</h1>') + песни.map(function (р) {
+    музыка.innerHTML = (одна ? '<p class="r-nazad"><a href="music.html">← Все песни</a></p>' : '<h1>Навроди Мьюзик</h1>') + песни.map(function (р, н) {
       var треки = р.версии.map(function (в) { return строка(р, в); }).join("");
-      if (!одна) return '<section class="r-spisok" id="' + р.id + '">' + треки + '<div class="knop-ryad"><a class="mini" href="' + р.страница + '">' + (р.ролик ? "Слова и ролик" : "Слова") + '</a>' + кинуть(р) + магазины(р) + '</div></section>';
+      var раздел = !ПРАЗДНИК ? '' : н === 0 && р.праздник ? '<h2 class="r-razdel">Под Новый год 🎄</h2>' : н && !р.праздник && песни[н - 1].праздник ? '<h2 class="r-razdel">А это круглый год</h2>' : '';
+      if (!одна) return раздел + '<section class="r-spisok" id="' + р.id + '">' + треки + '<div class="knop-ryad"><a class="mini" href="' + р.страница + '">' + (р.ролик ? "Слова и ролик" : р.стихи.length ? "Слова" : "Открыть песню") + '</a>' + кинуть(р) + магазины(р) + '</div></section>';
       return '<section class="reliz" id="' + р.id + '"><div class="r-ryad">' +
         (р.ролик ? '<video class="r-rolik" src="' + р.ролик + '" poster="' + р.кадр + '" width="720" height="1280" controls playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture aria-label="Ролик «' + р.название + '»"></video>'
           : '<img class="r-rolik r-kart" src="' + р.обложка + '" width="1000" height="1000" alt="Обложка: ' + р.название + ', ' + р.артист + '">') +
         '<div class="r-telo"><h1 class="r-imya">' + р.название + '</h1><p class="r-art">' + р.артист + '</p>' + треки + '<div class="knop-ryad">' + кинуть(р) + магазины(р) + '</div>' +
-        '<h2 class="r-h">Слова</h2><div class="r-slova">' + р.стихи.map(function (к) { return '<p>' + к.split("|").join("<br>") + '</p>'; }).join("") + '</div></div></div></section>';
+        (р.про ? '<p class="r-pro">' + р.про + '</p>' : '') +
+        (р.стихи.length ? '<h2 class="r-h">Слова</h2><div class="r-slova">' + р.стихи.map(function (к) { return '<p>' + к.split("|").join("<br>") + '</p>'; }).join("") + '</div>' : '') + '</div></div></section>';
     }).join("") +
       '<p class="r-mozhno"><b>Можно брать в свои ролики.</b> Только подпиши: Навроди Мьюзик, navrodi.com. Перезаливать песню целиком под своим именем нельзя.</p>' +
       (одна ? '' : '<section class="bs" id="bylo-stalo"><h2>Было-стало</h2><p class="r-fraza">Доводим треки до ума, чтобы их хотелось слушать.</p>' +

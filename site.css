@@ -317,3 +317,6 @@ body .ng-sneg b{color:#cf6410}
 .t-imya small:empty{display:none}
 .r-art{margin:2px 0 16px;color:var(--muted)}
 .r-slova p{margin:0 0 .9em;line-height:1.5}
+.r-razdel{margin:6px 0 12px}
+.r-spisok+.r-razdel{margin-top:34px}
+.r-pro{margin:18px 0 0;max-width:60ch}
