@@ -69,7 +69,7 @@
     "@keyframes ng-kach{0%,100%{transform:rotate(-2.500deg)}50%{transform:rotate(2.500deg)}}.ng-chel{transform-origin:50% 100%;animation:ng-kach 2.6s ease-in-out infinite}" +
     "svg.robot{overflow:visible}" + (игра ?
       ".ng-sneg{opacity:.55}.idet .ng-sneg{z-index:-1}.ng-pusk{position:relative;display:inline-block;flex:none;z-index:1;margin-top:24px}.ng-pusk #pusk{margin-top:0}.ng-pusk .ng-chel{width:58px;bottom:-6px}.ng-pusk .d{left:-33px}.ng-pusk .v{right:-33px;animation-delay:-1.3s}.ng-pusk .ng-sneg-kr{top:-5px;transform:rotate(-1.500deg)}" +
-      "#knopka{position:relative}#knopka .ng-sneg-kr{top:-11px;height:24px}#efir .kto{position:relative}#efir .ng-shapka{width:clamp(56px,11dvh,78px);left:clamp(14px,2.6dvh,20px);top:clamp(-22px,-2.4dvh,-14px);transform:rotate(-9deg)}#zhizni{margin-top:7px}#zhizni svg{overflow:visible}" +
+      "#knopka{position:relative}#knopka .ng-sneg-kr{top:-11px;height:24px}#efir .kto{position:relative}#efir .kto{--p:clamp(80px,15dvh,112px)}@media(max-height:600px){#efir .kto{--p:74px}}#efir .ng-shapka{width:calc(var(--p)*.54);left:calc(var(--p)*.125);top:calc(var(--p)*-.04);transform:rotate(-10deg)}#zhizni{margin-top:7px}#zhizni svg{overflow:visible}" +
       ".ng-girl{opacity:.95}.ekran .na-sajt{z-index:2}@media(max-height:600px){.ng-pusk{margin-top:10px}.ng-pusk .ng-chel{width:44px}}" :
       "#shapka{padding-top:46px}#shapka .home{position:relative}#shapka .ng-shapka{width:46px;left:-9px;top:-21px;transform:rotate(-14deg)}" +
       ".ng-ava{position:relative;display:block;width:min(300px,70vw);margin:34px auto 0}.ng-ava .hero-avatar{margin:0}.ng-ava .ng-shapka{width:47%;left:1%;top:-13%;transform:rotate(-24deg)}" +
