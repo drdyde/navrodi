@@ -320,3 +320,22 @@ body .ng-sneg b{color:#cf6410}
 .r-razdel{margin:6px 0 12px}
 .r-spisok+.r-razdel{margin-top:34px}
 .r-pro{margin:18px 0 0;max-width:60ch}
+
+/* Мьюзика: пульт «крутить всё по кругу», едет за экраном */
+.pult{position:sticky;top:8px;z-index:20;display:flex;gap:8px;margin:0 0 22px;padding:8px;background:#fff6e0;border:4px solid var(--brick);border-radius:14px;box-shadow:0 6px 16px -4px rgba(40,80,105,.6)}
+.pult button{font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;border-radius:8px}
+.pult button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.p-vse{--mood:var(--orange);display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:0;text-align:left}
+.p-vse>span{min-width:0}
+.p-vse b{display:block;font-family:"Amatic SC",cursive;font-size:clamp(1.6rem,7.4vw,2.2rem);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-vse small{display:block;font-size:.85rem;line-height:1.3;color:#5c5242}
+.pult .p-dalshe{flex:none;width:48px;min-height:48px;font-size:1.4rem;background:var(--yellow)}
+.music .bs-zakaz h3{line-height:1.1}
+.r-prosto{margin-bottom:12px}
+/* обработка звука */
+.dela{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.delo{padding:12px 14px 14px;background:var(--cream);color:var(--ink);border-left:10px solid var(--mood);border-radius:6px;box-shadow:0 8px 16px -9px rgba(40,80,105,.7)}
+.delo i{float:right;font-style:normal;font-size:1.7rem;line-height:1}
+.delo h2{margin:0 0 4px;font-size:1.9rem;line-height:1}
+.delo p{margin:0;font-size:.95rem;line-height:1.4}
+@media(max-width:560px){.dela{grid-template-columns:1fr}}
