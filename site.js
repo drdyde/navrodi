@@ -96,6 +96,10 @@ var МУЗЫКА = [
       "Come on, dance with me (dance with me!)|Come on, move with me (move with me!)", "Toy town boogie, spinning round|Plastic heroes shake the ground|Hey hey, don't you stop|Dance all night on the table top",
       "Na na na, na na na, everybody now|Na na na, na na na, show me how|Clap your hands (clap your hands!)|Stomp your feet (stomp your feet!)", "Toy town boogie, spinning round|Plastic heroes shake the ground|Hey hey, don't you stop|Dance all night on the table top"],
     магазины: [] },
+  { id: "riviera", праздник: true, страница: "", артист: "Navrodi Music", название: "Зимнее настроение", обложка: "muzyka/riviera-oblozhka.webp",
+    версии: [ { имя: "", заметка: "Riviera Cinema", цвет: "#e8892f", звук: "muzyka/riviera.mp3", длина: 112 } ], стихи: [], магазины: [] },
+  { id: "parizh", праздник: true, страница: "", артист: "Navrodi Music", название: "Зимнее настроение 2", обложка: "muzyka/riviera-oblozhka.webp",
+    версии: [ { имя: "", заметка: "Paris Matinee", цвет: "#c4573a", звук: "muzyka/parizh.mp3", длина: 128 } ], стихи: [], магазины: [] },
   { id: "bugi", страница: "bugi.html", артист: "Navrodi Music", название: "Буги-вуги раз, три, два", обложка: "muzyka/bugi-oblozhka.webp",
     образец: { трек: "Буги-вуги", версия: "раз, три, два 🕺", особо: "" },
     версии: [
@@ -106,17 +110,29 @@ var МУЗЫКА = [
       "Эй, эй, эй, иди сюда! (да, сюда!)|Дверь открыта, да! (да-да-да!)", "Буги-вуги, у-у-у,|Я соседку в дом зову!|Эй, эй, до утра,|Заходи, уже пора!",
       "На-на-на, на-на-на, вот она вошла!|На-на-на, на-на-на, и пошла!|Два хлопка (два хлопка!)|Два шажка (два шажка!)", "Буги-вуги, йо-йо-йо,|Мы с соседкою поём!|Эй, эй, до утра,|Эй, игрушки, спать пора!"],
     магазины: [] },
-  { id: "zontiki", страница: "", артист: "Navrodi Music", название: "Зонтики счастья", обложка: "muzyka/zontiki-oblozhka.webp",
-    версии: [ { имя: "", заметка: "", цвет: "#6f93c4", звук: "muzyka/zontiki.mp3", длина: 213 } ], стихи: [], магазины: [] },
+  { id: "zakusochnaya", страница: "", артист: "Navrodi Music", название: "Буги в закусочной", обложка: "muzyka/riviera-oblozhka.webp",
+    версии: [ { имя: "", заметка: "Diner Boogie", цвет: "#5a9e7f", звук: "muzyka/zakusochnaya.mp3", длина: 112 } ], стихи: [], магазины: [] },
+  { id: "tvist", страница: "", артист: "Navrodi Music", название: "Твист со звоном", обложка: "muzyka/riviera-oblozhka.webp",
+    версии: [ { имя: "", заметка: "Twang and Twist", цвет: "#6f93c4", звук: "muzyka/tvist.mp3", длина: 72 } ], стихи: [], магазины: [] },
+  { id: "serf", страница: "", артист: "Navrodi Music", название: "Солнечный сёрф", обложка: "muzyka/riviera-oblozhka.webp",
+    версии: [ { имя: "", заметка: "Sunny Surf Guitar", цвет: "#f2b01e", звук: "muzyka/serf.mp3", длина: 133 } ], стихи: [], магазины: [] },
   { id: "suliko", страница: "", артист: "Navrodi Music", название: "Сулико (ремикс)", обложка: "muzyka/suliko-oblozhka.webp",
     версии: [ { имя: "", заметка: "Слиш, вай-вай", цвет: "#f2b01e", звук: "muzyka/suliko.mp3", длина: 49 } ], стихи: [], магазины: [] },
-  { id: "chik", страница: "chik.html", артист: "Сергей Навроди", название: "Чик-чикаа", обложка: "muzyka/chik-oblozhka.webp", ролик: "muzyka/chik-rolik.mp4", кадр: "muzyka/chik-kadr.webp",
+  { id: "bit", страница: "", артист: "Navrodi Music", название: "Бит … его знает", обложка: "muzyka/night-oblozhka.webp",
+    версии: [ { имя: "", заметка: "Who the Hell Knows", цвет: "#c4573a", звук: "muzyka/bit.mp3", длина: 180 } ], стихи: [], магазины: [] },
+  { id: "pobereg", страница: "", артист: "Navrodi Music", название: "Прогулка по побережью", обложка: "muzyka/night-oblozhka.webp",
+    версии: [ { имя: "", заметка: "West Coast Walk", цвет: "#5a9e7f", звук: "muzyka/pobereg.mp3", длина: 82 } ], стихи: [], магазины: [] },
+  { id: "nuar", страница: "", артист: "Navrodi Music", название: "Неонуар", обложка: "muzyka/night-oblozhka.webp",
+    версии: [ { имя: "", заметка: "Neo Noir", цвет: "#6f93c4", звук: "muzyka/nuar.mp3", длина: 123 } ], стихи: [], магазины: [] },
+  // блок: "лира" = нижний проигрыватель «Лирэпчик». Без блока = верхний, весёлый (решил Док 30.12.2026)
+  { id: "chik", блок: "лира", страница: "chik.html", артист: "Сергей Навроди", название: "Чик-чикаа", пояснение: "Одна песня, четыре варианта. Нежные до 0:47 одинаковые, дальше поют по-разному.", обложка: "muzyka/chik-oblozhka.webp", ролик: "muzyka/chik-rolik.mp4", кадр: "muzyka/chik-kadr.webp",
     // образец = что стоит в белой плашке на главной. Вышло другое, вписать другое (особо = ломаными буквами, можно "")
-    образец: { трек: "Чик-чикаа", версия: "Поц версия 😎", особо: "Хулиганская" },
+    образец: { трек: "Чик-чикаа", версия: "четыре варианта 😎", особо: "" },
     версии: [
-      { имя: "Нежная", заметка: "", цвет: "#5a9e7f", звук: "muzyka/chik-nezhnaya-vsya.mp3", длина: 104 },
-      { имя: "Поц версия", заметка: "", цвет: "#e8892f", звук: "muzyka/chik-poc-vsya.mp3", длина: 108 },
-      { имя: "Хулиганская", заметка: "мат под свистком", цвет: "#c4573a", звук: "muzyka/chik-huligan-vsya.mp3", длина: 108 }
+      { имя: "Нежная, с девчонками", заметка: "девчонки на подпевке", цвет: "#5a9e7f", звук: "muzyka/chik-nezhnaya-vsya.mp3", длина: 104 },
+      { имя: "Нежная, мужской голос", заметка: "злой поёт сам", цвет: "#6f93c4", звук: "muzyka/chik-nezhnaya-sam.mp3", длина: 104 },
+      { имя: "Хулиганская, запиканная", заметка: "мат под свистком", цвет: "#e8892f", звук: "muzyka/chik-huligan-vsya.mp3", длина: 108 },
+      { имя: "Хулиганская, как есть", заметка: "с матом, детей от экрана", цвет: "#c4573a", звук: "muzyka/chik-huligan-mat.mp3", длина: 108 }
     ],
     стихи: ["Я спросил у Яндекса, где моя любимая|Яндекс же ответил мне Алискиной брехнёй", "Я спросил у Гугола, где моя любимая|Гугол не ответил мне, а отправил в бан",
       "Я спросил Тиктокеров, где моя любимая!?|Мне они ответили, нелепой болтовнёй", "Sad no glad|Чик, чик-чикаа...", "Этих комментаторов больше я не спрашивал|А послал их к матери, вы знаете к какой",
@@ -124,23 +140,8 @@ var МУЗЫКА = [
       "Вот какая жизнь пошла|Яндекс вместо Ясеня|Облака от Гугола|Лишь за всё плати", "Чик, чик-чикаа...", "А-Лиска мне ответила|И-Сири мне ответила|Ведь жили же прекрасно вы|Куда вас понесло?",
       "Йоу. Чик, чик-чикааа...", "Я спросил у Яндекса|Я спросил у Гугола|Я спросил Ютуберов...", "Sad no glad|Чик, чик-чикаа...|Sad no glad|Чик, чик-чикаа......"],
     магазины: [] },
-  // без своей страницы (страница: ""): просто строчка в списке. заметка = как трек зовут в магазинах
-  { id: "riviera", страница: "", артист: "Navrodi Music", название: "Кино на Ривьере", обложка: "muzyka/riviera-oblozhka.webp",
-    версии: [ { имя: "", заметка: "Riviera Cinema", цвет: "#e8892f", звук: "muzyka/riviera.mp3", длина: 112 } ], стихи: [], магазины: [] },
-  { id: "parizh", страница: "", артист: "Navrodi Music", название: "Парижский утренник", обложка: "muzyka/riviera-oblozhka.webp",
-    версии: [ { имя: "", заметка: "Paris Matinee", цвет: "#c4573a", звук: "muzyka/parizh.mp3", длина: 128 } ], стихи: [], магазины: [] },
-  { id: "zakusochnaya", страница: "", артист: "Navrodi Music", название: "Буги в закусочной", обложка: "muzyka/riviera-oblozhka.webp",
-    версии: [ { имя: "", заметка: "Diner Boogie", цвет: "#5a9e7f", звук: "muzyka/zakusochnaya.mp3", длина: 112 } ], стихи: [], магазины: [] },
-  { id: "serf", страница: "", артист: "Navrodi Music", название: "Солнечный сёрф", обложка: "muzyka/riviera-oblozhka.webp",
-    версии: [ { имя: "", заметка: "Sunny Surf Guitar", цвет: "#f2b01e", звук: "muzyka/serf.mp3", длина: 133 } ], стихи: [], магазины: [] },
-  { id: "tvist", страница: "", артист: "Navrodi Music", название: "Твист со звоном", обложка: "muzyka/riviera-oblozhka.webp",
-    версии: [ { имя: "", заметка: "Twang and Twist", цвет: "#6f93c4", звук: "muzyka/tvist.mp3", длина: 72 } ], стихи: [], магазины: [] },
-  { id: "bit", страница: "", артист: "Navrodi Music", название: "Бит … его знает", обложка: "muzyka/night-oblozhka.webp",
-    версии: [ { имя: "", заметка: "Who the Hell Knows", цвет: "#c4573a", звук: "muzyka/bit.mp3", длина: 180 } ], стихи: [], магазины: [] },
-  { id: "nuar", страница: "", артист: "Navrodi Music", название: "Неонуар", обложка: "muzyka/night-oblozhka.webp",
-    версии: [ { имя: "", заметка: "Neo Noir", цвет: "#6f93c4", звук: "muzyka/nuar.mp3", длина: 123 } ], стихи: [], магазины: [] },
-  { id: "pobereg", страница: "", артист: "Navrodi Music", название: "Прогулка по побережью", обложка: "muzyka/night-oblozhka.webp",
-    версии: [ { имя: "", заметка: "West Coast Walk", цвет: "#5a9e7f", звук: "muzyka/pobereg.mp3", длина: 82 } ], стихи: [], магазины: [] }
+  { id: "zontiki", блок: "лира", страница: "", артист: "Navrodi Music", название: "Зонтики счастья", обложка: "muzyka/zontiki-oblozhka.webp",
+    версии: [ { имя: "", заметка: "", цвет: "#6f93c4", звук: "muzyka/zontiki.mp3", длина: 213 } ], стихи: [], магазины: [] }
 ];
 
 var ПРАЗДНИК = new Date() < new Date(2027, 0, 16);   // как и ёлка в elka.js
@@ -346,23 +347,30 @@ document.addEventListener("DOMContentLoaded", function () {
     var строка = function (р, в) {
       var имя = р.название + (в.имя ? ", " + в.имя : "");
       return '<button type="button" class="trek" style="--mood:' + в.цвет + '" data-zvuk="' + в.звук + '" aria-pressed="false" aria-label="Слушать: ' + имя + '"><i class="t-pusk" aria-hidden="true"></i>' +
-        (одна ? '' : '<img src="' + р.обложка + '" width="56" height="56" alt="">') + '<span class="t-imya"><b>' + (одна ? (в.имя || "Слушать") : имя) + '</b><small>' + [одна ? "" : р.артист, в.заметка].filter(Boolean).join(" · ") + '</small></span><span class="t-vremya">' + время(в.длина) + '</span><span class="t-hod" aria-hidden="true"></span></button>';
+        (одна ? '' : '<img src="' + р.обложка + '" width="56" height="56" alt="">') + '<span class="t-imya"><b>' + (одна ? (в.имя || "Слушать") : р.пояснение ? в.имя : имя) + '</b><small>' + [одна || р.пояснение ? "" : р.артист, в.заметка].filter(Boolean).join(" · ") + '</small></span><span class="t-vremya">' + время(в.длина) + '</span><span class="t-hod" aria-hidden="true"></span></button>';
     };
     var кинуть = function (р) { return '<button type="button" class="mini tg r-podel" data-adres="' + р.страница + '" data-imya="' + р.название + '">Кинуть другу</button>'; };
     var магазины = function (р) { return р.магазины.map(function (м) { return ссылка(м.ссылка, м.имя, "mini"); }).join(""); };
-    var всего = 0, штук = 0; песни.forEach(function (р) { р.версии.forEach(function (в) { всего += в.длина; штук++; }); });
-    var пульт = '<div class="pult"><button type="button" class="p-vse" aria-label="Крутить всё по кругу"><i class="t-pusk" aria-hidden="true"></i><span><b>Крутить всё по кругу</b><small>' + штук + ' ' + трековСлово(штук) + ', ' + Math.round(всего / 60) + ' минут. Нажал и слушай</small></span></button><button type="button" class="p-dalshe" aria-label="Следующий трек">⏭</button></div>';
-    музыка.innerHTML = (одна ? '<p class="r-nazad"><a href="music.html">← Все песни</a></p>' : '<h1>Мьюзика</h1>' + пульт) + песни.map(function (р, н) {
+    var пульт = function (список, зов) {
+      var всего = 0, штук = 0; список.forEach(function (р) { р.версии.forEach(function (в) { всего += в.длина; штук++; }); });
+      return '<div class="pult"><button type="button" class="p-vse" aria-label="' + зов + '" data-zov="' + зов + '"><i class="t-pusk" aria-hidden="true"></i><span><b>' + зов + '</b><small>' + штук + ' ' + трековСлово(штук) + ', ' + Math.round(всего / 60) + ' минут. Нажал и слушай</small></span></button><button type="button" class="p-dalshe" aria-label="Следующий трек">⏭</button></div>';
+    };
+    var весёлые = МУЗЫКА.filter(function (р) { return р.блок !== "лира"; }), лира = МУЗЫКА.filter(function (р) { return р.блок === "лира"; });
+    музыка.innerHTML = (одна ? '<p class="r-nazad"><a href="music.html">← Все песни</a></p>' : '<h1>Мьюзика</h1>');
+    var песня = function (р, н, песни) {
       var треки = р.версии.map(function (в) { return строка(р, в); }).join("");
       var раздел = !ПРАЗДНИК ? '' : н === 0 && р.праздник ? '<h2 class="r-razdel">Под Новый год 🎄</h2>' : н && !р.праздник && песни[н - 1].праздник ? '<h2 class="r-razdel">А это круглый год</h2>' : '';
-      if (!одна) return раздел + '<section class="r-spisok' + (р.страница ? '' : ' r-prosto') + '" id="' + р.id + '">' + треки + (!р.страница ? '</section>' : '<div class="knop-ryad"><a class="mini" href="' + р.страница + '">' + (р.ролик ? "Слова и ролик" : р.стихи.length ? "Слова" : "Открыть песню") + '</a>' + кинуть(р) + магазины(р) + '</div></section>');
+      if (!одна) return раздел + '<section class="r-spisok' + (р.страница ? '' : ' r-prosto') + '" id="' + р.id + '">' + (р.пояснение ? '<p class="r-poyas"><b>' + р.название + '.</b> ' + р.пояснение + '</p>' : '') + треки + (!р.страница ? '</section>' : '<div class="knop-ryad"><a class="mini" href="' + р.страница + '">' + (р.ролик ? "Слова и ролик" : р.стихи.length ? "Слова" : "Открыть песню") + '</a>' + кинуть(р) + магазины(р) + '</div></section>');
       return '<section class="reliz" id="' + р.id + '"><div class="r-ryad">' +
         (р.ролик ? '<video class="r-rolik" src="' + р.ролик + '" poster="' + р.кадр + '" width="720" height="1280" controls playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture aria-label="Ролик «' + р.название + '»"></video>'
           : '<img class="r-rolik r-kart" src="' + р.обложка + '" width="1000" height="1000" alt="Обложка: ' + р.название + ', ' + р.артист + '">') +
-        '<div class="r-telo"><h1 class="r-imya">' + р.название + '</h1><p class="r-art">' + р.артист + '</p>' + треки + '<div class="knop-ryad">' + кинуть(р) + магазины(р) + '</div>' +
+        '<div class="r-telo"><h1 class="r-imya">' + р.название + '</h1><p class="r-art">' + р.артист + '</p>' + (р.пояснение ? '<p class="r-poyas">' + р.пояснение + '</p>' : '') + треки + '<div class="knop-ryad">' + кинуть(р) + магазины(р) + '</div>' +
         (р.про ? '<p class="r-pro">' + р.про + '</p>' : '') +
         (р.стихи.length ? '<h2 class="r-h">Слова</h2><div class="r-slova">' + р.стихи.map(function (к) { return '<p>' + к.split("|").join("<br>") + '</p>'; }).join("") + '</div>' : '') + '</div></div></section>';
-    }).join("") +
+    };
+    музыка.innerHTML += (одна ? песни.map(песня).join("") :
+      '<section class="r-blok" id="vesyoloe">' + пульт(весёлые, "Крутить всё весёлое") + весёлые.map(песня).join("") + '</section>' +
+      '<section class="r-blok" id="lirepchik"><h2>Лирэпчик 🎤</h2><p class="r-fraza">Лирический рэпчик. Тут посерьёзнее.</p>' + пульт(лира, "Крутить лирэпчик") + лира.map(песня).join("") + '</section>') +
       '<p class="r-mozhno"><b>Можно брать в свои ролики.</b> Только подпиши: Навроди Мьюзик, navrodi.com. Перезаливать песню целиком под своим именем нельзя.</p>' +
       (одна ? '' : '<section class="bs-zakaz" id="bylo-stalo"><h3>Свою песню довести до ума?</h3><p>Сделаем. Послушай, как было и как стало.</p><div class="knop-ryad"><a class="mini tg" href="zvuk.html">Обработка звука</a></div></section>') +
       '<h3 class="g-h">Песню послушал? А мы тут ещё и трём</h3><div class="g-row sv-ryad">' + плитки() + '</div>' +
@@ -372,13 +380,21 @@ document.addEventListener("DOMContentLoaded", function () {
     звук.preload = "none";
     var вид = function () {
       [].forEach.call(музыка.querySelectorAll(".trek"), function (к) { var да = к === сейчас && !звук.paused; к.classList.toggle("igraet", да); к.setAttribute("aria-pressed", да); });
-      if (!кнВсе) return;
-      var идёт = !!сейчас && !звук.paused, имя = сейчас && сейчас.getAttribute("aria-label").replace("Слушать: ", "");
-      кнВсе.classList.toggle("igraet", идёт); кнВсе.setAttribute("aria-label", идёт ? "Пауза" : "Крутить всё по кругу");
-      кнВсе.querySelector("b").textContent = имя || "Крутить всё по кругу";
-      if (имя) кнВсе.querySelector("small").textContent = (идёт ? "Играет" : "Пауза") + ", " + (треки.indexOf(сейчас) + 1) + " из " + треки.length + ", дальше само";
+      пульты.forEach(function (п) {
+      var кнВсе = п.все, свой = !!сейчас && п.треки.indexOf(сейчас) >= 0, зов = кнВсе.getAttribute("data-zov");
+      var идёт = свой && !звук.paused, имя = свой && сейчас.getAttribute("aria-label").replace("Слушать: ", "");
+      кнВсе.classList.toggle("igraet", идёт); кнВсе.setAttribute("aria-label", идёт ? "Пауза" : зов);
+      кнВсе.querySelector("b").textContent = имя || зов;
+      if (имя) кнВсе.querySelector("small").textContent = (идёт ? "Играет" : "Пауза") + ", " + (п.треки.indexOf(сейчас) + 1) + " из " + п.треки.length + ", дальше само";
+      else кнВсе.querySelector("small").textContent = п.подпись;
+      });
     };
-    var треки = [].slice.call(музыка.querySelectorAll(".trek")), кнВсе = музыка.querySelector(".p-vse"), кнДальше = музыка.querySelector(".p-dalshe"), мимо = 0;
+    var треки = [].slice.call(музыка.querySelectorAll(".trek")), мимо = 0;
+    var пульты = [].map.call(музыка.querySelectorAll(".r-blok"), function (б) {
+      var все = б.querySelector(".p-vse");
+      return { все: все, дальше: б.querySelector(".p-dalshe"), треки: [].slice.call(б.querySelectorAll(".trek")), подпись: все.querySelector("small").textContent };
+    });
+    var круг = function () { for (var i = 0; i < пульты.length; i++) if (пульты[i].треки.indexOf(сейчас) >= 0) return пульты[i].треки; return треки; };
     var завести = function (к) {
       ролики.forEach(function (в) { в.pause(); });
       if (к !== сейчас) { if (сейчас) сейчас.style.removeProperty("--hod"); сейчас = к; звук.src = к.getAttribute("data-zvuk"); }
@@ -389,17 +405,20 @@ document.addEventListener("DOMContentLoaded", function () {
         navigator.mediaSession.metadata = new MediaMetadata({ title: к.getAttribute("aria-label").replace("Слушать: ", ""), artist: "Навроди Мьюзик", artwork: о ? [{ src: о.src }] : [] });
       }
     };
-    // шаг по списку. На общей странице по кругу, на странице одной песни до последней версии и стоп
+    // шаг по списку. На общей странице по кругу внутри своего блока, на странице одной песни до последней версии и стоп
     var шаг = function (на) {
-      var н = треки.indexOf(сейчас) + на;
+      var треки = круг(), н = треки.indexOf(сейчас) + на;
       if (одна && (н < 0 || н >= треки.length)) return false;
       завести(треки[(н + треки.length) % треки.length]); return true;
     };
     треки.forEach(function (к) {
       к.addEventListener("click", function () { мимо = 0; if (к === сейчас && !звук.paused) звук.pause(); else завести(к); });
     });
-    if (кнВсе) кнВсе.addEventListener("click", function () { мимо = 0; if (сейчас && !звук.paused) звук.pause(); else завести(сейчас || треки[0]); });
-    if (кнДальше) кнДальше.addEventListener("click", function () { мимо = 0; шаг(1); });
+    пульты.forEach(function (п) {
+      var свой = function () { return п.треки.indexOf(сейчас) >= 0; };
+      п.все.addEventListener("click", function () { мимо = 0; if (свой() && !звук.paused) звук.pause(); else завести(свой() ? сейчас : п.треки[0]); });
+      п.дальше.addEventListener("click", function () { мимо = 0; if (свой()) шаг(1); else завести(п.треки[0]); });
+    });
     if ("mediaSession" in navigator && треки.length > 1) try {
       navigator.mediaSession.setActionHandler("nexttrack", function () { шаг(1); });
       navigator.mediaSession.setActionHandler("previoustrack", function () { шаг(-1); });
@@ -407,7 +426,7 @@ document.addEventListener("DOMContentLoaded", function () {
     звук.addEventListener("play", вид); звук.addEventListener("pause", вид);
     звук.addEventListener("playing", function () { мимо = 0; });
     // файл не открылся: едем дальше, но не больше круга
-    звук.addEventListener("error", function () { if (сейчас && ++мимо < треки.length) шаг(1); else вид(); });
+    звук.addEventListener("error", function () { if (сейчас && ++мимо < круг().length) шаг(1); else вид(); });
     звук.addEventListener("timeupdate", function () { if (сейчас && звук.duration) сейчас.style.setProperty("--hod", звук.currentTime / звук.duration); });
     звук.addEventListener("ended", function () { if (сейчас) сейчас.style.removeProperty("--hod"); if (!шаг(1)) вид(); });
     [].forEach.call(музыка.querySelectorAll(".r-podel"), function (к) {

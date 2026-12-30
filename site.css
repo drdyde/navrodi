@@ -339,3 +339,7 @@ body .ng-sneg b{color:#cf6410}
 .delo h2{margin:0 0 4px;font-size:1.9rem;line-height:1}
 .delo p{margin:0;font-size:.95rem;line-height:1.4}
 @media(max-width:560px){.dela{grid-template-columns:1fr}}
+.r-blok+.r-blok{margin-top:44px;padding-top:6px;border-top:3px dashed #9dbccd}
+.r-blok>h2{margin:18px 0 4px;font-size:3rem}
+.r-blok>.r-fraza{margin:0 0 14px}
+.r-poyas{margin:0 0 12px;font-size:1rem;line-height:1.45}
