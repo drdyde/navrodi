@@ -365,4 +365,4 @@ details.t-blok{margin-top:14px;padding:0}details.t-blok>summary{display:flex;jus
 /* Т-34: все кнопки скачивания одного бежевого цвета */
 .t-trak,.t-yabl{color:#22201e}.t-trak path,.t-yabl path,.t-skoro path{fill:#f6e7c1;stroke:#22201e;stroke-width:3;vector-effect:non-scaling-stroke}.t-trak:hover path,.t-trak:focus-visible path{fill:#ffd98a}.t-skoro:hover path{fill:#f6e7c1}
 .t-yabl:has(img){grid-template-columns:auto minmax(0,auto) auto;text-align:center}.t-znaki{margin:34px 0 0;font-size:.85rem;line-height:1.5;color:#4f4639;max-width:70ch}
-@media(max-width:560px){.t-yabl:has(img){gap:8px}.t-yabl>img{width:66px;height:66px}.t-yabl b{font-size:1.1rem}}
+@media(max-width:560px){.t-yabl:has(img){gap:8px}.t-yabl>img{width:66px;height:66px}.t-yabl b{font-size:1.35rem}}
