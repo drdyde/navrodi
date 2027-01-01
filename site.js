@@ -20,7 +20,8 @@ var РАЗДЕЛЫ = [
   // на главную ведёт аватарка слева. С 30.12.2026 «эфИИр» и «Нахули… ганили» слиты в «Эфиры»
   { id: "vypuski",      имя: "Эфиры 🎙️",           путь: "vypuski.html" },
   { id: "zvuk",         имя: "Обработка звука 🎚️", путь: "zvuk.html" },
-  { id: "music",        имя: "Мьюзика 🎧",          путь: "music.html" },
+  { id: "music",        имя: "Мьюзичка 🎧",         путь: "music.html" },
+  { id: "t34",          имя: "Т-34 ⭐",             путь: "t34.html" },
   { id: "igra",         имя: "Игра 🧩",             путь: "igra/" },
   { id: "kto",          имя: "Об нас…👀",           путь: "kto.html" },
   { id: "blagodarnosti",имя: "Бляя… годарности 🐖", путь: "blagodarnosti.html" }
@@ -280,7 +281,7 @@ function карточкаВыпуска(в) {
 // белая плашка на главной: зовёт в Навроди Мьюзик, внизу один трек для примера
 function плашкаМузыки(р) {
   var о = р.образец;
-  return '<a class="zov" href="music.html"><img src="' + р.обложка + '" alt="" width="62" height="62"><span class="z-im"><b>Навроди Мьюзика</b><small>Свежие треки здесь</small></span><i class="z-pusk" aria-hidden="true">▶</i>' +
+  return '<a class="zov" href="music.html"><img src="' + р.обложка + '" alt="" width="62" height="62"><span class="z-im"><b>Навроди Мьюзичка</b><small>Свежие треки здесь</small></span><i class="z-pusk" aria-hidden="true">▶</i>' +
     '<span class="z-trek"><span class="z-t">' + о.трек + '</span><span class="z-v">' + о.версия + '</span>' +
     (о.особо ? '<span class="z-o" role="img" aria-label="' + о.особо + '">' + о.особо.split("").map(function (б) { return '<i aria-hidden="true">' + б + '</i>'; }).join("") + '</span>' : '') + '</span></a>';
 }
@@ -308,6 +309,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var кнопки = document.getElementById("knopki");
   if (кнопки) кнопки.innerHTML =
     '<a class="plate t5" href="igra/"><b>Народная игра <i class="vzglyad">👀😉</i></b><span class="lom">сломай стереотипы <i>😎</i></span><i class="tyk">смекай!</i></a>' +
+    '<a class="plate t7" href="t34.html"><b><img src="t34/znachok.png" alt="" width="38" height="38">Плеер Т-34</b><span>музыка без рекламы</span><i class="tyk">качай!</i></a>' +
     ссылка(ССЫЛКИ.telegram, "<b>" + самолётик(34) + "Телеграм</b><span>полные выпуски</span><i class=\"tyk\">тык!</i>", "plate t1") +
     ссылка(ССЫЛКИ.bot, "<b>Чё за Навроди? " + робот("#eadfc8", 34, "думает") + "</b><span>что это? кто это? написать ✍️</span><i class=\"tyk\">клац!</i>", "plate t4") +
     (ССЫЛКИ.youtube ? ссылка(ССЫЛКИ.youtube, "<b>YouTube</b><span>пИИп-ец Подкаст, эфиры</span><i class=\"tyk\">жми!</i>", "plate t2") : "") +
@@ -356,7 +358,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return '<div class="pult"><button type="button" class="p-vse" aria-label="' + зов + '" data-zov="' + зов + '"><i class="t-pusk" aria-hidden="true"></i><span><b>' + зов + '</b><small>' + штук + ' ' + трековСлово(штук) + ', ' + Math.round(всего / 60) + ' минут. Нажал и слушай</small></span></button><button type="button" class="p-dalshe" aria-label="Следующий трек">⏭</button></div>';
     };
     var весёлые = МУЗЫКА.filter(function (р) { return р.блок !== "лира"; }), лира = МУЗЫКА.filter(function (р) { return р.блок === "лира"; });
-    музыка.innerHTML = (одна ? '<p class="r-nazad"><a href="music.html">← Все песни</a></p>' : '<h1>Мьюзика</h1>');
+    музыка.innerHTML = (одна ? '<p class="r-nazad"><a href="music.html">← Все песни</a></p>' : '<h1>Мьюзичка</h1>');
     var песня = function (р, н, песни) {
       var треки = р.версии.map(function (в) { return строка(р, в); }).join("");
       var раздел = !ПРАЗДНИК ? '' : н === 0 && р.праздник ? '<h2 class="r-razdel">Под Новый год 🎄</h2>' : н && !р.праздник && песни[н - 1].праздник ? '<h2 class="r-razdel">А это круглый год</h2>' : '';
