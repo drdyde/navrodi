@@ -21,7 +21,7 @@ var РАЗДЕЛЫ = [
   { id: "vypuski",      имя: "Эфиры 🎙️",           путь: "vypuski.html" },
   { id: "zvuk",         имя: "Обработка звука 🎚️", путь: "zvuk.html" },
   { id: "music",        имя: "Мьюзичка 🎧",         путь: "music.html" },
-  { id: "t34",          имя: "Т-34 ⭐",             путь: "t34.html" },
+  { id: "t34",          имя: 'Т-34 <img class="zn" src="t34/znachok-menu.webp" alt="" width="24" height="24">',             путь: "t34.html" },
   { id: "igra",         имя: "Игра 🧩",             путь: "igra/" },
   { id: "kto",          имя: "Об нас…👀",           путь: "kto.html" },
   { id: "blagodarnosti",имя: "Бляя… годарности 🐖", путь: "blagodarnosti.html" }
