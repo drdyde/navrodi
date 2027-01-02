@@ -291,9 +291,23 @@ document.addEventListener("DOMContentLoaded", function () {
   var шапка = document.getElementById("shapka");
   if (шапка) шапка.innerHTML =
     '<a class="home" href="./"><img src="avatar.jpg" alt="Навроди" width="52" height="52"></a>' +
-    '<nav aria-label="Разделы">' + РАЗДЕЛЫ.map(function (р) {
+    '<button class="menyu" type="button" aria-expanded="false" aria-controls="bok"><i aria-hidden="true"></i>Меню</button><div class="bok-fon"></div>' +
+    '<nav id="bok" class="bok" aria-label="Разделы"><button class="bok-x" type="button">Закрыть ✕</button>' + РАЗДЕЛЫ.map(function (р) {
       return '<a href="' + р.путь + '"' + (р.id === page ? ' aria-current="page"' : '') + '>' + р.имя + (р.робот ? ' ' + робот("#eadfc8", 24) : '') + '</a>';
     }).join("") + '</nav>';
+  if (шапка) (function () {   // меню сбоку: кнопка, крестик, нажатие мимо, Esc
+    var кн = шапка.querySelector(".menyu"), бок = шапка.querySelector(".bok"), х = шапка.querySelector(".bok-x");
+    function меню(да) { шапка.classList.toggle("otkryto", да); кн.setAttribute("aria-expanded", да); document.documentElement.style.overflow = да ? "hidden" : ""; (да ? х : кн).focus({ preventScroll: true }); }
+    кн.onclick = function () { меню(true); };
+    х.onclick = шапка.querySelector(".bok-fon").onclick = function () { меню(false); };
+    document.addEventListener("keydown", function (e) {
+      if (!шапка.classList.contains("otkryto")) return;
+      if (e.key === "Escape") меню(false);
+      if (e.key === "Tab") { var в = бок.querySelectorAll("a,button"), п = в[0], к = в[в.length - 1];
+        if (e.shiftKey && document.activeElement === п) { e.preventDefault(); к.focus(); } else if (!e.shiftKey && document.activeElement === к) { e.preventDefault(); п.focus(); } }
+    });
+    window.addEventListener("pageshow", function (e) { if (e.persisted && шапка.classList.contains("otkryto")) меню(false); });
+  })();
 
   var hero = document.getElementById("hero");
   if (hero) hero.innerHTML = (МУЗЫКА[0] ? плашкаМузыки(МУЗЫКА[0]) : '') +
